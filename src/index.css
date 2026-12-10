@@ -779,3 +779,21 @@ p { margin: 0 0 1em; }
 .v1-row:hover img { filter: none; transform: rotate(-3deg) scale(1.05); }
 .v1-row:hover h3 { color: var(--red-ink); }
 @media (max-width: 760px) { .v1-row { grid-template-columns: 1fr; gap: 10px; } .v1-row img { width: 100%; height: 160px; } }
+
+/* About: Join the movement boxed CTA (concept 3) */
+.b-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.b-btns .btn svg { width: 14px; height: 14px; }
+.b-chip { display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; background: #fff; color: var(--red-ink); padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+.b3 { position: relative; overflow: hidden; border-radius: 32px; background: #111; color: rgba(255,255,255,0.82); text-align: center; padding: clamp(44px, 6vw, 72px) 24px; display: flex; flex-direction: column; align-items: center; }
+.b3-wave { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.b3 > *:not(svg) { position: relative; }
+.b3 h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.b3 p { max-width: 56ch; font-size: 1.05rem; margin-bottom: 26px; }
+.b3-avatars { display: flex; margin-bottom: 18px; }
+.b3-avatars img, .b3-avatars span { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 3px solid #111; margin-left: -12px; }
+.b3-avatars img:first-child { margin-left: 0; }
+.b3-avatars span { display: grid; place-items: center; background: var(--red-ink); color: #fff; font-weight: 800; font-size: 1.4rem; }
+.b3-title { color: #fff; }
+.b3 strong { color: #fff; }
+.b3 .b-btns { justify-content: center; }
+.section-tight-top { padding-top: 0; }

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { px, IMG, ABOUT_IMAGE, CONTACT_IMAGE } from '../data/images'
 import { useSeo } from '../lib/seo'
+import { FaArrowRight } from 'react-icons/fa6'
 
 const VALUES = [
   { title: 'Innovation', image: IMG.team, text: 'We keep looking for better ways to help you find what’s happening, and to help organizers be found.' },
@@ -71,22 +72,29 @@ export default function About() {
         </div>
       </section>
 
-      {/* "Join the Movement" content from /about-3, kept as a community section (blueprint §13, to confirm). */}
-      <section className="section">
-        <div className="container community">
-          <div>
+      {/* "Join the Movement" content from /about-3 as a boxed CTA (concept 3). */}
+      <section className="section section-tight-top">
+        <div className="container">
+          <div className="b3">
+            <svg className="b3-wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+              {Array.from({ length: 8 }, (_, i) => (
+                <path key={i} d={`M0 ${200 + i * 12} C 300 ${120 + i * 14}, 600 ${280 + i * 8}, 1200 ${150 + i * 14}`} fill="none" stroke="#fe3231" strokeOpacity={0.12 + i * 0.02} />
+              ))}
+            </svg>
+            <div className="b3-avatars" aria-hidden="true">
+              {[IMG.teacher, IMG.teacher2, IMG.teacher3, IMG.handsUp].map((id) => <img key={id} src={px(id, 160)} alt="" loading="lazy" />)}
+              <span>+</span>
+            </div>
             <span className="eyebrow">Join the movement</span>
-            <h2>Celebrating local heroes</h2>
+            <h2 className="b3-title">Celebrating local heroes</h2>
             <p>
-              Our 1st annual <strong>Slice of Excellence</strong> Teacher Appreciation Award recognizes local teachers who go
-              above and beyond, and highlights community events that bring students together. Every contribution helps
-              sponsor a pizza party for the winning class.
+              Nominate a teacher for our 1st annual <strong>Slice of Excellence</strong> award and help us throw their class a
+              pizza party. One slice, one smile, one event at a time.
             </p>
-            <p className="muted">One slice, one smile, one event at a time.</p>
-          </div>
-          <div className="community-cta">
-            <Link to="/contact-us" className="btn btn-primary">Nominate a teacher</Link>
-            <Link to="/membership" className="btn btn-outline">Become a member</Link>
+            <div className="b-btns">
+              <Link to="/contact-us" className="btn btn-lg btn-light">Nominate a teacher <FaArrowRight /></Link>
+              <Link to="/membership" className="btn btn-lg btn-ghost-light">Become a member</Link>
+            </div>
           </div>
         </div>
       </section>
