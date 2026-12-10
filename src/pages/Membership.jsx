@@ -6,10 +6,10 @@ import {
   FaUserPlus, FaUnlockKeyhole, FaMapLocationDot, FaHeartCircleCheck,
   FaStar, FaEarthAmericas, FaCalendarDays, FaTicket, FaHeart, FaCheck, FaLock, FaCrown,
 } from 'react-icons/fa6'
-import { px, FAQ_IMAGE, MEMBERSHIP_IMAGE } from '../data/images'
-import { Accordion } from '../components/Faq'
+import { rbg, FAQ_IMAGE, MEMBERSHIP_IMAGE } from '../data/images'
+import { Accordion, FAQ } from '../components/Faq'
 import { useAuth } from '../lib/store'
-import { useSeo } from '../lib/seo'
+import { ORIGIN, useSeo, webPage, breadcrumbs, faqPage } from '../lib/seo'
 
 const STEPS = [
   { icon: FaUserPlus, title: 'Create your free account', text: 'Name, email and password. No card needed for this step.', meta: 'Under 1 minute' },
@@ -32,10 +32,33 @@ export default function Membership() {
   const navigate = useNavigate()
   const [paying, setPaying] = useState(false)
 
+  const desc = 'See every local event in 450+ U.S. cities with date and category filters. Membership is $19.99 a year, cancel anytime. Featured events stay free.'
   useSeo({
-    title: 'Membership – every event in every city for $19.99/year',
-    description: 'Membership gives you the full list of events in every city we cover, with date and category filters. $19.99 a year, cancel anytime.',
+    title: 'Membership – Every Local Event for $19.99/Year',
+    description: desc,
+    keywords: 'local events membership, event listings subscription',
     path: '/membership',
+    image: MEMBERSHIP_IMAGE,
+    jsonLd: [
+      webPage('WebPage', { name: 'The Upcoming Events membership', path: '/membership', description: desc }),
+      {
+        '@type': 'Service',
+        name: 'The Upcoming Events membership',
+        serviceType: 'Local event listings',
+        provider: { '@id': `${ORIGIN}/#organization` },
+        areaServed: { '@type': 'Country', name: 'United States' },
+        description: desc,
+        offers: {
+          '@type': 'Offer',
+          price: '19.99',
+          priceCurrency: 'USD',
+          url: `${ORIGIN}/membership`,
+          availability: 'https://schema.org/InStock',
+        },
+      },
+      faqPage(FAQ),
+      breadcrumbs([['Membership', '/membership']]),
+    ],
   })
 
   // DEMO: stands in for the Authorize.net pay link the client will supply.
@@ -140,7 +163,7 @@ export default function Membership() {
       </section>
 
       {/* Questions: full background photo + frosted accordion (concept 2 of "Questions") */}
-      <section className="f2" style={{ backgroundImage: `url(${px(FAQ_IMAGE, 1920)})` }}>
+      <section className="f2 rbg" style={rbg(FAQ_IMAGE)}>
         <div className="f2-overlay" />
         <div className="container f2-inner">
           <div className="section-head center-head">

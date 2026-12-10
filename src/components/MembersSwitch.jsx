@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useToday } from '../lib/today'
 import { Link } from 'react-router-dom'
 import { FaCheck, FaLock } from 'react-icons/fa6'
 import { px, MEMBERS_PREVIEW_IMAGE } from '../data/images'
@@ -19,8 +20,9 @@ export default function MembersSwitch({ city = 'reno' }) {
   const [member, setMember] = useState(true)
   const { user } = useAuth()
   const c = getCity(city)
-  const featuredIds = new Set(featuredFor(city).map((e) => e.id))
-  const events = allFor(city).slice(0, 8)
+  const day = useToday()
+  const featuredIds = new Set(featuredFor(city, day).map((e) => e.id))
+  const events = allFor(city, day).slice(0, 8)
 
   return (
     <section className="section">
@@ -53,7 +55,7 @@ export default function MembersSwitch({ city = 'reno' }) {
         </div>
         <div className="m5-preview" style={{ backgroundImage: `url(${px(MEMBERS_PREVIEW_IMAGE, 900)})` }}>
           <div className="m5-card">
-            <div className="m5-card-head"><strong>{c.name} this week</strong><span>{member ? `${allFor(city).length} events` : `5 of ${allFor(city).length}`}</span></div>
+            <div className="m5-card-head"><strong>{c.name} this week</strong><span>{member ? `${allFor(city, day).length} events` : `5 of ${allFor(city, day).length}`}</span></div>
             {events.map((e) => {
               const locked = !member && !featuredIds.has(e.id)
               return (

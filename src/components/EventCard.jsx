@@ -14,6 +14,9 @@ function useOpenEvent(event) {
   return () => (user?.member ? navigate(`/events/${event.id}`) : trigger(true))
 }
 
+// Describes the photo for screen readers and image search: event, type and city.
+const eventAlt = (e) => `${e.title}, ${e.category.toLowerCase()} event in ${getCity(e.city)?.name}`
+
 export function EventCard({ event, showCity = false }) {
   const open = useOpenEvent(event)
   const { day, month } = dateParts(event.date)
@@ -21,7 +24,7 @@ export function EventCard({ event, showCity = false }) {
     <article className="event-card">
       <button className="event-card-link" onClick={open} aria-label={`${event.title}, ${formatDate(event.date)}`}>
         <div className="event-card-media">
-          <img src={px(event.image, 600)} alt="" loading="lazy" />
+          <img src={px(event.image, 600)} alt={eventAlt(event)} loading="lazy" decoding="async" width="600" height="400" />
           <span className="date-badge"><b>{day}</b>{month}</span>
           <span className="tag">{event.category}</span>
         </div>
@@ -43,7 +46,7 @@ export function EventRow({ event, highlight = false }) {
     <article className={`event-row ${highlight ? 'is-fav' : ''}`}>
       <button className="event-row-link" onClick={open}>
         <div className="row-date"><span>{weekday}</span><b>{day}</b><span>{month}</span></div>
-        <img src={px(event.image, 400)} alt="" loading="lazy" />
+        <img src={px(event.image, 400)} alt={eventAlt(event)} loading="lazy" decoding="async" width="400" height="300" />
         <div className="row-body">
           <span className="tag tag-inline">{event.category}</span>
           {highlight && <span className="fav-flag"><IconHeart width={14} height={14} /> Your pick</span>}

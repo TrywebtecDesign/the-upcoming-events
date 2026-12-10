@@ -2,15 +2,16 @@ import { Link, useParams } from 'react-router-dom'
 import NotFound from './NotFound'
 import { getEvent, formatDate } from '../data/events'
 import { getCity, getState } from '../data/places'
-import { px } from '../data/images'
+import { rbg } from '../data/images'
 import { useAuth } from '../lib/store'
 import { useSeo } from '../lib/seo'
+import { useToday } from '../lib/today'
 import { IconCalendar, IconClock, IconPin, IconTicket, IconGlobe, IconLock, IconUser } from '../components/Icons'
 
 // Event detail pages are members-only (blueprint §10).
 export default function Event() {
   const { id } = useParams()
-  const event = getEvent(id)
+  const event = getEvent(id, useToday())
   const { user } = useAuth()
   useSeo({ title: event?.title || 'Event', noindex: true })
 
@@ -37,7 +38,7 @@ export default function Event() {
 
   return (
     <>
-      <section className="event-hero" style={{ backgroundImage: `url(${px(event.image, 1600)})` }}>
+      <section className="event-hero rbg" style={rbg(event.image, 1600)}>
         <div className="page-hero-overlay" />
         <div className="container page-hero-inner">
           <nav className="breadcrumb" aria-label="Breadcrumb">

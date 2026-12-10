@@ -1,7 +1,7 @@
 // DEMO BACKEND: accounts, payments and form submissions are kept in the browser's
 // localStorage so the flows can be clicked through in the design review.
 // Replace with the real database, auth and Authorize.net pay link before launch.
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useSyncExternalStore } from 'react'
 
 const read = (k, fallback) => {
   try {
@@ -18,20 +18,34 @@ export function saveLead(lead) {
 
 const AuthContext = createContext(null)
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
+// Signed-in user, kept in localStorage. A small external store so prerendered pages
+// hydrate as "signed out" (server snapshot) and then switch to the saved session.
+let current
+const listeners = new Set()
+const getUser = () => {
+  if (current === undefined) {
     const email = read('tue_session', null)
-    return email ? read('tue_users', {})[email] || null : null
-  })
+    current = email ? read('tue_users', {})[email] || null : null
+  }
+  return current
+}
+const setUser = (u) => {
+  current = u
+  if (u) {
+    write('tue_users', { ...read('tue_users', {}), [u.email]: u })
+    write('tue_session', u.email)
+  } else {
+    localStorage.removeItem('tue_session')
+  }
+  listeners.forEach((l) => l())
+}
+const subscribe = (l) => {
+  listeners.add(l)
+  return () => listeners.delete(l)
+}
 
-  useEffect(() => {
-    if (user) {
-      write('tue_users', { ...read('tue_users', {}), [user.email]: user })
-      write('tue_session', user.email)
-    } else {
-      localStorage.removeItem('tue_session')
-    }
-  }, [user])
+export function AuthProvider({ children }) {
+  const user = useSyncExternalStore(subscribe, getUser, () => null)
 
   const signUp = ({ name, email, organizer }) => {
     const existing = read('tue_users', {})[email]
@@ -56,7 +70,7 @@ export function AuthProvider({ children }) {
   }
 
   const logOut = () => setUser(null)
-  const update = (patch) => setUser((u) => ({ ...u, ...patch }))
+  const update = (patch) => setUser({ ...getUser(), ...patch })
 
   return (
     <AuthContext.Provider value={{ user, signUp, logIn, logOut, update }}>{children}</AuthContext.Provider>

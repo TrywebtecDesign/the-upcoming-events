@@ -99,7 +99,7 @@ function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>&copy; {new Date().getFullYear()} The Upcoming Events. Events in the United States only.</span>
+        <span suppressHydrationWarning>&copy; {new Date().getFullYear()} The Upcoming Events. Events in the United States only.</span>
         <span>
           <Link to="/privacy-policy">Privacy Policy</Link>
           <Link to="/terms-of-use">Terms of Use</Link>

@@ -1,4 +1,4 @@
-﻿import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+﻿import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { PopupProvider } from './components/Popup'
 import { AuthProvider } from './lib/store'
@@ -22,38 +22,37 @@ const ConceptsIndex = lazy(() => import('./pages/Concepts').then((m) => ({ defau
 const ConceptSet = lazy(() => import('./pages/Concepts').then((m) => ({ default: m.ConceptSet })))
 const wrap = (el) => <Suspense fallback={<div className="section container">Loading…</div>}>{el}</Suspense>
 
+// The router is supplied by main.jsx (browser) or entry-server.jsx (prerender).
 export default function App() {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <PopupProvider>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<Home />} />
-              <Route path="states" element={<States />} />
-              <Route path="states-1/:state" element={<State />} />
-              <Route path="cities/:city" element={<City />} />
-              <Route path="events/:id" element={<Event />} />
-              <Route path="membership" element={<Membership />} />
-              <Route path="login" element={<Login />} />
-              <Route path="signup" element={<Signup />} />
-              <Route path="account" element={<Account />} />
-              <Route path="event-submission" element={<AddEvent />} />
-              <Route path="organizer" element={<MyEvents />} />
-              <Route path="about" element={<About />} />
-              <Route path="contact-us" element={<Contact />} />
-              <Route path="privacy-policy" element={<Legal doc="privacy" />} />
-              <Route path="terms-of-use" element={<Legal doc="terms" />} />
-              <Route path="concepts" element={wrap(<ConceptsIndex />)} />
-              <Route path="concepts/:set" element={wrap(<ConceptSet />)} />
-              {/* Old Wix URLs (also 301-redirected in vercel.json) */}
-              <Route path="blank" element={<Navigate to="/membership" replace />} />
-              <Route path="about-3" element={<Navigate to="/about" replace />} />
-              <Route path="*" element={<NotFound />} />
-            </Route>
-          </Routes>
-        </PopupProvider>
-      </AuthProvider>
-    </BrowserRouter>
+    <AuthProvider>
+      <PopupProvider>
+        <Routes>
+          <Route element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="states" element={<States />} />
+            <Route path="states-1/:state" element={<State />} />
+            <Route path="cities/:city" element={<City />} />
+            <Route path="events/:id" element={<Event />} />
+            <Route path="membership" element={<Membership />} />
+            <Route path="login" element={<Login />} />
+            <Route path="signup" element={<Signup />} />
+            <Route path="account" element={<Account />} />
+            <Route path="event-submission" element={<AddEvent />} />
+            <Route path="organizer" element={<MyEvents />} />
+            <Route path="about" element={<About />} />
+            <Route path="contact-us" element={<Contact />} />
+            <Route path="privacy-policy" element={<Legal doc="privacy" />} />
+            <Route path="terms-of-use" element={<Legal doc="terms" />} />
+            <Route path="concepts" element={wrap(<ConceptsIndex />)} />
+            <Route path="concepts/:set" element={wrap(<ConceptSet />)} />
+            {/* Old Wix URLs (also 301-redirected in vercel.json) */}
+            <Route path="blank" element={<Navigate to="/membership" replace />} />
+            <Route path="about-3" element={<Navigate to="/about" replace />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </PopupProvider>
+    </AuthProvider>
   )
 }

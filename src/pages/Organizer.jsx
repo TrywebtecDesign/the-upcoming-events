@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { useAuth } from '../lib/store'
-import { useSeo } from '../lib/seo'
+import { useSeo, webPage, breadcrumbs } from '../lib/seo'
 import { CATEGORIES } from '../data/categories'
 import { STATES } from '../data/places'
 import { ORGANIZER_HERO_IMAGE } from '../data/images'
@@ -19,10 +19,14 @@ export function AddEvent() {
   const [done, setDone] = useState(null)
   const [profile, setProfile] = useState({ org: '', phone: '' })
 
+  const desc = 'Submit your event for free and reach people looking for things to do nearby. Concerts, pop-ups, open houses, markets and family events anywhere in the U.S.'
   useSeo({
-    title: 'Add your event for free',
-    description: 'List your event on The Upcoming Events for free. Concerts, pop-ups, open houses, markets, family events and more, anywhere in the U.S.',
+    title: 'Submit an Event for Free',
+    description: desc,
+    keywords: 'submit an event for free, list your event, promote local events',
     path: '/event-submission',
+    image: ORGANIZER_HERO_IMAGE,
+    jsonLd: [webPage('WebPage', { name: 'Submit an event for free', path: '/event-submission', description: desc }), breadcrumbs([['Submit an event', '/event-submission']])],
   })
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })

@@ -1,13 +1,17 @@
 import PageHero from '../components/PageHero'
 import { ContactForm, InfoList } from '../components/ContactForm'
-import { useSeo } from '../lib/seo'
+import { useSeo, webPage, breadcrumbs } from '../lib/seo'
 import { px, CONTACT_IMAGE, CONTACT_PANEL_IMAGE } from '../data/images'
 
 export default function Contact() {
+  const desc = 'Contact The Upcoming Events about membership, listing an event or adding your city. Send us a message and we reply within one business day.'
   useSeo({
-    title: 'Contact us',
-    description: 'Questions about membership or listing an event? Send us a message and we’ll get back to you.',
+    title: 'Contact Us',
+    description: desc,
+    keywords: 'contact The Upcoming Events',
     path: '/contact-us',
+    image: CONTACT_IMAGE,
+    jsonLd: [webPage('ContactPage', { name: 'Contact The Upcoming Events', path: '/contact-us', description: desc }), breadcrumbs([['Contact', '/contact-us']])],
   })
 
   return (

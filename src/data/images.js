@@ -4,6 +4,10 @@
 export const px = (id, w = 800) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
 
+// Full-width background photo: 800px wide on phones, `w` on larger screens (with the .rbg class).
+// The prerendered pages preload the same two sizes for the hero.
+export const rbg = (id, w = 1920) => ({ '--bg': `url(${px(id, w)})`, '--bg-sm': `url(${px(id, 800)})` })
+
 // Home
 export const HERO_IMAGE = 2342409 // festival crowd, woman cheering
 export const WHY_IMAGE = 16817336 // vendor at an outdoor market

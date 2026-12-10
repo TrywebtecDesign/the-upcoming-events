@@ -6,52 +6,64 @@ import StayInLoop from '../components/StayInLoop'
 import NotFound from './NotFound'
 import { IconLock, IconCheck } from '../components/Icons'
 import { getCity, getState } from '../data/places'
-import { allFor, featuredFor, lockedCount, nextDays, dateParts, formatDate } from '../data/events'
+import { SAMPLE_DATA, allFor, featuredFor, lockedCount, nextDays, dateParts, formatDate } from '../data/events'
 import { CATEGORIES } from '../data/categories'
-import { px, cityHero } from '../data/images'
-import { useSeo } from '../lib/seo'
+import { px, rbg, cityHero } from '../data/images'
+import { useSeo, webPage, breadcrumbs, faqPage } from '../lib/seo'
+import { Accordion } from '../components/Faq'
+import { useToday } from '../lib/today'
 import { useAuth } from '../lib/store'
 
 export default function City() {
   const { city: slug } = useParams()
   const city = getCity(slug)
   const { user } = useAuth()
-  const featured = useMemo(() => (city ? featuredFor(slug) : []), [city, slug])
+  const today = useToday()
+  const featured = useMemo(() => (city ? featuredFor(slug, today) : []), [city, slug, today])
 
-  const jsonLd = useMemo(
-    () =>
-      city && {
-        '@context': 'https://schema.org',
-        '@graph': featured.map((e) => ({
-          '@type': 'Event',
-          name: e.title,
-          startDate: e.date,
-          eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-          location: { '@type': 'Place', name: e.venue, address: e.area },
-          image: px(e.image, 1200),
-          description: e.description,
-          isAccessibleForFree: e.price === 'Free',
-        })),
-      },
-    [city, featured],
-  )
+  const path = `/cities/${slug}`
+  const state = city && getState(city.state)
+  const total = featured.length + lockedCount(slug, today)
+  const faqs = useMemo(() => (city ? cityFaqs(city, featured, total) : []), [city, featured, total])
+  const desc =
+    city &&
+    `Things to do in ${city.name}, ${state.name} this week: ${featured.slice(0, 3).map((e) => e.title).join(', ')} and ${total - 3} more local events, concerts and markets.`
 
   useSeo({
-    title: city ? `Things to do in ${city.name} this week` : 'City not found',
-    description: city
-      ? `What's on in ${city.name} this week: ${featured.map((e) => e.title).slice(0, 3).join(', ')} and more local events.`
-      : undefined,
-    path: `/cities/${slug}`,
-    jsonLd,
+    title: city ? `Things to Do in ${city.name} This Week` : 'City not found',
+    description: desc,
+    keywords: city && `things to do in ${city.name}, events in ${city.name} this week, ${city.name} events`,
+    path,
+    image: city && cityHero(slug),
+    jsonLd: city && [
+      {
+        ...webPage('CollectionPage', { name: `Things to do in ${city.name} this week`, path, description: desc }),
+        about: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'State', name: state.name } },
+      },
+      breadcrumbs([['States', '/states'], [state.name, `/states-1/${state.slug}`], [city.name, path]]),
+      faqPage(faqs),
+      ...(SAMPLE_DATA
+        ? []
+        : featured.map((e) => ({
+            '@type': 'Event',
+            name: e.title,
+            startDate: e.date,
+            eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+            eventStatus: 'https://schema.org/EventScheduled',
+            location: { '@type': 'Place', name: e.venue, address: e.area },
+            image: px(e.image, 1200),
+            description: e.description,
+            isAccessibleForFree: e.price === 'Free',
+          }))),
+    ],
   })
 
   if (!city) return <NotFound />
-  const state = getState(city.state)
   const first = formatDate(featured[0].date, { weekday: 'long' })
 
   return (
     <>
-      <section className="city-hero" style={{ backgroundImage: `url(${px(cityHero(slug), 1600)})` }}>
+      <section className="city-hero rbg" style={rbg(cityHero(slug))}>
         <div className="page-hero-overlay" />
         <div className="container page-hero-inner">
           <nav className="breadcrumb" aria-label="Breadcrumb">
@@ -60,7 +72,7 @@ export default function City() {
           <h1>Things to do in {city.name} this week</h1>
           <p className="hero-sub answer">
             This week in {city.name}: {featured[0].title} on {first}, {featured[1].title} and {featured.length - 2} more featured events. Members see
-            all {featured.length + lockedCount(slug)} upcoming events, with filters by date and category.
+            all {featured.length + lockedCount(slug, today)} upcoming events, with filters by date and category.
           </p>
         </div>
       </section>
@@ -113,6 +125,17 @@ export default function City() {
           </aside>
         </div>
       </section>
+      {/* Quick answers: short, factual Q&A for search and answer engines (mirrored in FAQPage schema) */}
+      <section className="section section-soft">
+        <div className="container city-faq">
+          <div>
+            <span className="eyebrow">Quick answers</span>
+            <h2>Events in {city.name}: your questions</h2>
+            <p className="muted">Updated every week with what&rsquo;s on in {city.name}, {state.name}.</p>
+          </div>
+          <Accordion items={faqs} variant="f-soft" />
+        </div>
+      </section>
       <StayInLoop source={`city-${slug}`} />
     </>
   )
@@ -120,7 +143,7 @@ export default function City() {
 
 function LockedTeaser({ slug, cityName }) {
   const { user } = useAuth()
-  const more = lockedCount(slug)
+  const more = lockedCount(slug, useToday())
   return (
     <div className="locked">
       <div className="locked-ghosts" aria-hidden="true">
@@ -150,11 +173,12 @@ function LockedTeaser({ slug, cityName }) {
 }
 
 function MemberList({ slug, favorites = [] }) {
-  const days = nextDays(21)
+  const today = useToday()
+  const days = nextDays(21, today)
   const [day, setDay] = useState('')
   const [cat, setCat] = useState('')
   const [picksOnly, setPicksOnly] = useState(false)
-  const all = allFor(slug)
+  const all = allFor(slug, today)
   const counts = all.reduce((acc, e) => ({ ...acc, [e.date]: (acc[e.date] || 0) + 1 }), {})
 
   const list = all.filter(
@@ -219,4 +243,31 @@ function MemberList({ slug, favorites = [] }) {
       </div>
     </>
   )
+}
+
+// Q&A for the city page, built from this week's featured events.
+function cityFaqs(city, featured, total) {
+  const when = (e) => `${e.title} (${formatDate(e.date, { weekday: 'long', month: 'short', day: 'numeric' })})`
+  const free = featured.filter((e) => e.price === 'Free')
+  const list = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items.at(-1)}` : items[0])
+  return [
+    {
+      q: `What is there to do in ${city.name} this week?`,
+      a: `This week in ${city.name}: ${list(featured.map(when))}. Members can see all ${total} upcoming events, with filters by date and category.`,
+    },
+    {
+      q: `Are there free events in ${city.name} this week?`,
+      a: free.length
+        ? `Yes. ${list(free.map((e) => e.title))} ${free.length > 1 ? 'are' : 'is'} free to attend this week.`
+        : `None of this week’s featured events are free, but members can filter every event in ${city.name} to find free ones.`,
+    },
+    {
+      q: `How do I see every event in ${city.name}?`,
+      a: `Five featured events are free to browse each week. Membership costs $19.99 a year and shows all ${total} upcoming events in ${city.name} and every other city we cover.`,
+    },
+    {
+      q: `How do I list my event in ${city.name}?`,
+      a: 'Create a free organizer account and submit your event. Our team reviews every event, usually within one business day, and emails you when it goes live.',
+    },
+  ]
 }

@@ -8,28 +8,36 @@ import { IconArrow, IconCheck, IconLock } from '../components/Icons'
 import { featuredFor, lockedCount } from '../data/events'
 import { DEFAULT_CITY, getCity } from '../data/places'
 import { HIGHLIGHT_CATEGORIES } from '../data/categories'
-import { px, HERO_IMAGE, WHY_IMAGE, MORE_CARD_IMAGE } from '../data/images'
-import { useSeo } from '../lib/seo'
+import { px, rbg, HERO_IMAGE, WHY_IMAGE, MORE_CARD_IMAGE } from '../data/images'
+import { useSeo, webPage } from '../lib/seo'
+import { useToday } from '../lib/today'
 import { useAuth } from '../lib/store'
+
+const HOME_DESC =
+  'Find local events near you this week: concerts, festivals, farmers markets, pop-ups, open houses and family events in 450+ U.S. cities, all in one place.'
 
 const QUICK_CITIES = ['reno', 'las-vegas', 'tampa', 'austin', 'nashville', 'bend', 'chicago', 'san-diego']
 
 export default function Home() {
   const [city, setCity] = useState(DEFAULT_CITY)
   const { user } = useAuth()
-  const events = featuredFor(city)
+  const day = useToday()
+  const events = featuredFor(city, day)
   const c = getCity(city)
 
   useSeo({
-    description:
-      'Find local events near you: concerts, festivals, pop-ups, open houses, markets and family events in cities across the United States, all in one place.',
+    fullTitle: 'The Upcoming Events – Local Events & Things to Do Near You',
+    description: HOME_DESC,
+    keywords: 'local events near me, things to do near me, events this week',
     path: '/',
+    image: HERO_IMAGE,
+    jsonLd: webPage('WebPage', { name: 'Local events and things to do near you', path: '/', description: HOME_DESC }),
   })
 
   return (
     <>
       {/* 1. Hero */}
-      <section className="hero" style={{ backgroundImage: `url(${px(HERO_IMAGE, 1920)})` }}>
+      <section className="hero rbg" style={rbg(HERO_IMAGE)}>
         <div className="hero-overlay" />
         <div className="container hero-inner">
           <span className="eyebrow eyebrow-light">Live events in 450+ U.S. cities</span>
@@ -83,7 +91,7 @@ export default function Home() {
             ))}
             <div className="more-card" style={{ backgroundImage: `url(${px(MORE_CARD_IMAGE, 900)})` }}>
               <IconLock width={28} height={28} />
-              <p className="more-num">+{lockedCount(city)}</p>
+              <p className="more-num">+{lockedCount(city, day)}</p>
               <p>more events in {c.name} for members</p>
               {user ? (
                 <Link to={user.member ? `/cities/${city}` : '/membership'} className="btn btn-primary btn-sm">
@@ -101,7 +109,7 @@ export default function Home() {
       <section className="section section-soft">
         <div className="container why">
           <div className="why-media">
-            <img src={px(WHY_IMAGE, 1000)} alt="Shoppers at a local outdoor market" loading="lazy" />
+            <img src={px(WHY_IMAGE, 1000)} alt="Shoppers browsing stalls at a local outdoor market" loading="lazy" decoding="async" width="1000" height="667" />
             <div className="why-badge">
               <span className="why-badge-num">42</span>
               <span>kinds of events, from pop-ups and open houses to concerts</span>

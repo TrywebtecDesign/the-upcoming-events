@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-import { useSeo } from '../lib/seo'
+import { useSeo, webPage } from '../lib/seo'
 import { LEGAL_IMAGE } from '../data/images'
 import { IconMail, IconArrow } from '../components/Icons'
 
@@ -58,7 +58,14 @@ const anchor = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 export default function Legal({ doc }) {
   const d = DOCS[doc]
   const other = DOCS[doc === 'privacy' ? 'terms' : 'privacy']
-  useSeo({ title: d.title, description: d.intro, path: d.path })
+  useSeo({
+    title: d.title,
+    description: d.intro,
+    keywords: `The Upcoming Events ${d.title.toLowerCase()}`,
+    path: d.path,
+    image: LEGAL_IMAGE,
+    jsonLd: webPage('WebPage', { name: d.title, path: d.path, description: d.intro }),
+  })
 
   return (
     <>

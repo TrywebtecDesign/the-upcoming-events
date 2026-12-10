@@ -1,20 +1,24 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { px, IMG, ABOUT_IMAGE, MISSION_IMAGE } from '../data/images'
-import { useSeo } from '../lib/seo'
+import { useSeo, webPage, breadcrumbs } from '../lib/seo'
 import { FaArrowRight } from 'react-icons/fa6'
 
 const VALUES = [
-  { title: 'Innovation', image: IMG.team, text: 'We keep looking for better ways to help you find what’s happening, and to help organizers be found.' },
-  { title: 'Transparency', image: IMG.friendsMap, text: 'Clear pricing, no hidden fees, and an honest list of what members get.' },
-  { title: 'Accessibility', image: IMG.picnic, text: 'Everyone should know what’s on in their community. Listing is free, membership costs less than a movie ticket.' },
+  { title: 'Innovation', image: IMG.team, alt: 'Team working together on new ideas', text: 'We keep looking for better ways to help you find what’s happening, and to help organizers be found.' },
+  { title: 'Transparency', image: IMG.friendsMap, alt: 'Friends planning a day out together', text: 'Clear pricing, no hidden fees, and an honest list of what members get.' },
+  { title: 'Accessibility', image: IMG.picnic, alt: 'Neighbors enjoying a community picnic', text: 'Everyone should know what’s on in their community. Listing is free, membership costs less than a movie ticket.' },
 ]
 
 export default function About() {
+  const desc = 'The Upcoming Events is a local events website that brings every concert, festival, pop-up, open house, market and family day in your city into one place.'
   useSeo({
-    title: 'About us',
-    description: 'The Upcoming Events brings every event in your city into one place, from concerts and festivals to pop-ups, open houses and family days.',
+    title: 'About Us – Every Local Event in One Place',
+    description: desc,
+    keywords: 'local events website, about The Upcoming Events',
     path: '/about',
+    image: ABOUT_IMAGE,
+    jsonLd: [webPage('AboutPage', { name: 'About The Upcoming Events', path: '/about', description: desc }), breadcrumbs([['About', '/about']])],
   })
 
   return (
@@ -48,7 +52,7 @@ export default function About() {
               Organizers list for free. Members pay $19.99 a year to see everything, in every city we cover.
             </p>
           </div>
-          <img className="rounded-img" src={px(MISSION_IMAGE, 900)} alt="Dancers at a community street festival" loading="lazy" />
+          <img className="rounded-img" src={px(MISSION_IMAGE, 900)} alt="Dancers performing at a community street festival" loading="lazy" decoding="async" width="900" height="600" />
         </div>
       </section>
 
@@ -65,7 +69,7 @@ export default function About() {
                 <span className="v1-n">0{i + 1}</span>
                 <h3>{v.title}</h3>
                 <p>{v.text}</p>
-                <img src={px(v.image, 400)} alt="" loading="lazy" />
+                <img src={px(v.image, 400)} alt={v.alt} loading="lazy" decoding="async" width="400" height="300" />
               </div>
             ))}
           </div>
@@ -82,7 +86,7 @@ export default function About() {
               ))}
             </svg>
             <div className="b3-avatars" aria-hidden="true">
-              {[IMG.teacher, IMG.teacher2, IMG.teacher3, IMG.handsUp].map((id) => <img key={id} src={px(id, 160)} alt="" loading="lazy" />)}
+              {[IMG.teacher, IMG.teacher2, IMG.teacher3, IMG.handsUp].map((id) => <img key={id} src={px(id, 160)} alt="" loading="lazy" decoding="async" width="160" height="160" />)}
               <span>+</span>
             </div>
             <span className="eyebrow">Join the movement</span>

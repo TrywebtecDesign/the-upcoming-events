@@ -2,6 +2,10 @@
 // The real events come from the client's Wix export and their admin.
 import { CITIES } from './places'
 
+// True while the listings are generated samples. Event structured data (schema.org/Event)
+// is only published for real listings: fake events in rich results break Google's guidelines.
+export const SAMPLE_DATA = true
+
 // [title, category, venue, time, price, description, Pexels photo ids]
 const TEMPLATES = [
   ['{city} Night Market', 'Market', 'Downtown Plaza', '5:00 PM', 'Free', 'Local makers, street food and live music under string lights.', [1366594, 28074076]],
@@ -54,16 +58,16 @@ function rng(seed) {
 export const toISO = (d) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 
-const today = new Date()
-today.setHours(0, 0, 0, 0)
+// Event dates are relative to a reference day (YYYY-MM-DD). Pages pass the day from useToday(),
+// so prerendered HTML (built on one day) hydrates cleanly and then updates to the visitor's day.
+export const todayISO = () => toISO(new Date())
 
-function addDays(n) {
-  const d = new Date(today)
-  d.setDate(d.getDate() + n)
-  return d
+function addDays(iso, n) {
+  const [y, m, d] = iso.split('-').map(Number)
+  return new Date(y, m - 1, d + n)
 }
 
-function buildCity(city) {
+function buildCity(city, iso) {
   const rand = rng(hash(city.slug))
   const order = [...TEMPLATES.keys()].sort(() => rand() - 0.5)
   return order.slice(0, 20).map((t, i) => {
@@ -77,7 +81,7 @@ function buildCity(city) {
       city: city.slug,
       title: title.replace('{city}', city.name),
       category,
-      date: toISO(addDays(day)),
+      date: toISO(addDays(iso, day)),
       time,
       venue,
       area: `${hood}, ${city.name}`,
@@ -92,7 +96,11 @@ function buildCity(city) {
   })
 }
 
-const BY_CITY = Object.fromEntries(CITIES.map((c) => [c.slug, buildCity(c)]))
+const cache = new Map()
+function byCity(iso = todayISO()) {
+  if (!cache.has(iso)) cache.set(iso, Object.fromEntries(CITIES.map((c) => [c.slug, buildCity(c, iso)])))
+  return cache.get(iso)
+}
 
 const byDate = (a, b) => a.date.localeCompare(b.date) || toMinutes(a.time) - toMinutes(b.time)
 
@@ -104,12 +112,13 @@ function toMinutes(t) {
   return h * 60 + m
 }
 
-export const featuredFor = (citySlug) => (BY_CITY[citySlug] || []).filter((e) => e.featured).sort(byDate)
-export const allFor = (citySlug) => [...(BY_CITY[citySlug] || [])].sort(byDate)
-export const lockedCount = (citySlug) => (BY_CITY[citySlug] || []).filter((e) => !e.featured).length
-export const getEvent = (id) => {
-  const city = Object.keys(BY_CITY).find((c) => id.startsWith(c + '-'))
-  return city ? BY_CITY[city].find((e) => e.id === id) : undefined
+export const featuredFor = (citySlug, iso) => (byCity(iso)[citySlug] || []).filter((e) => e.featured).sort(byDate)
+export const allFor = (citySlug, iso) => [...(byCity(iso)[citySlug] || [])].sort(byDate)
+export const lockedCount = (citySlug, iso) => (byCity(iso)[citySlug] || []).filter((e) => !e.featured).length
+export const getEvent = (id, iso) => {
+  const all = byCity(iso)
+  const city = Object.keys(all).find((c) => id.startsWith(c + '-'))
+  return city ? all[city].find((e) => e.id === id) : undefined
 }
 
 export function formatDate(iso, opts = { weekday: 'short', month: 'short', day: 'numeric' }) {
@@ -127,4 +136,4 @@ export function dateParts(iso) {
   }
 }
 
-export const nextDays = (n) => Array.from({ length: n }, (_, i) => toISO(addDays(i)))
+export const nextDays = (n, iso = todayISO()) => Array.from({ length: n }, (_, i) => toISO(addDays(iso, i)))

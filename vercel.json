@@ -1,7 +1,23 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     { "source": "/blank", "destination": "/membership", "permanent": true },
     { "source": "/about-3", "destination": "/about", "permanent": true }
   ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/events/:id", "destination": "/app.html" },
+    { "source": "/account", "destination": "/app.html" },
+    { "source": "/organizer", "destination": "/app.html" },
+    { "source": "/login", "destination": "/app.html" },
+    { "source": "/signup", "destination": "/app.html" },
+    { "source": "/concepts", "destination": "/app.html" },
+    { "source": "/concepts/:set", "destination": "/app.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { FaEnvelope, FaCheck } from 'react-icons/fa6'
 import { saveLead } from '../lib/store'
-import { px, LOOP_CTA_IMAGE } from '../data/images'
+import { rbg, LOOP_CTA_IMAGE } from '../data/images'
 
 // "Stay in the loop" capture as a boxed call-to-action with a photo background.
 // Saved to the site database (demo: localStorage) for the client's future email campaign.
@@ -18,7 +18,7 @@ export default function StayInLoop({ source = 'stay-in-loop' }) {
   return (
     <section className="section loop-section">
       <div className="container">
-        <div className="loop-box" style={{ backgroundImage: `url(${px(LOOP_CTA_IMAGE, 1600)})` }}>
+        <div className="loop-box rbg" style={rbg(LOOP_CTA_IMAGE, 1600)}>
           <div className="loop-box-copy">
             <span className="lo-eyebrow loop-chip"><FaEnvelope /> Stay in the loop</span>
             <h2>Not ready to join? Get the best events in your inbox.</h2>

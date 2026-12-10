@@ -37,7 +37,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: var(--red-ink); text-decoration: none; }
 a:hover { text-decoration: underline; }
 button { font: inherit; cursor: pointer; }
@@ -986,3 +986,14 @@ html, body { overflow-x: clip; }
 .picker { position: relative; z-index: 20; }
 .dd.is-open { z-index: 30; }
 .city-aside { z-index: 5; }
+
+/* City page quick answers (FAQ) */
+.city-faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; align-items: start; }
+.city-faq h2 { margin: 6px 0 10px; }
+.f-soft .f-item { border: 0; box-shadow: 0 2px 12px rgba(20,20,20,0.05); }
+.f-soft .f-item.open { border: 0; box-shadow: 0 10px 30px rgba(20,20,20,0.08); }
+@media (max-width: 900px) { .city-faq { grid-template-columns: 1fr; gap: 24px; } }
+
+/* Responsive background photos (see rbg() in data/images.js) */
+.rbg { background-image: var(--bg); }
+@media (max-width: 700px) { .rbg { background-image: var(--bg-sm); } }
