@@ -4,9 +4,10 @@ import PageHero from '../components/PageHero'
 import { IconCheck } from '../components/Icons'
 import {
   FaUserPlus, FaUnlockKeyhole, FaMapLocationDot, FaHeartCircleCheck,
-  FaStar, FaEarthAmericas, FaCalendarDays, FaTicket, FaHeart, FaCircleCheck, FaLock,
+  FaStar, FaEarthAmericas, FaCalendarDays, FaTicket, FaHeart, FaCheck, FaLock, FaCrown,
 } from 'react-icons/fa6'
-import { MEMBERSHIP_IMAGE } from '../data/images'
+import { px, IMG, MEMBERSHIP_IMAGE } from '../data/images'
+import { Accordion } from '../components/Faq'
 import { useAuth } from '../lib/store'
 import { useSeo } from '../lib/seo'
 
@@ -25,13 +26,6 @@ const FEATURES = [
   { icon: FaHeart, label: 'Favourite categories highlighted', text: 'Your picks first, in every city.', free: false },
 ]
 
-const FAQ = [
-  ['What do I see without a membership?', 'Five featured events per city, picked by our team and refreshed every week. Members see the full list.'],
-  ['How much is it?', '$19.99 per year. That’s less than a movie ticket for a full year of events in every city we cover.'],
-  ['Can I cancel?', 'Yes, anytime from your account. You keep access until the end of the year you paid for.'],
-  ['Which cities are covered?', 'Live events in 450+ cities across all 50 states and Washington, DC, and we add more every week.'],
-  ['I organize events. Do I need to pay?', 'No. Adding events is always free. Create a free organizer account and submit your event.'],
-]
 
 export default function Membership() {
   const { user, update } = useAuth()
@@ -69,18 +63,23 @@ export default function Membership() {
           <div className="p2">
             <div className="p2-row p2-headrow">
               <div />
-              <div className="p2-col"><strong>Free</strong><span>$0</span></div>
-              <div className="p2-col p2-hi p2-hi-top">
-                <span className="p2-tag">Recommended</span>
-                <strong>Member</strong>
-                <span>$19.99/yr</span>
+              <div className="p2-col p2-plan">
+                <span className="p2-plan-name">Free</span>
+                <span className="p2-plan-price">$0</span>
+                <span className="p2-plan-per">forever</span>
+              </div>
+              <div className="p2-col p2-hi p2-hi-top p2-plan">
+                <span className="p2-tag"><FaCrown /> Best value</span>
+                <span className="p2-plan-name">Member</span>
+                <span className="p2-plan-price"><sup>$</sup>19.99</span>
+                <span className="p2-plan-per">per year · cancel anytime</span>
               </div>
             </div>
             {FEATURES.map((f) => (
               <div key={f.label} className="p2-row">
                 <div className="p2-feat"><f.icon /><div><strong>{f.label}</strong><small>{f.text}</small></div></div>
-                <div className="p2-col">{f.free ? <FaCircleCheck className="p-yes" /> : <FaLock className="p-no" />}</div>
-                <div className="p2-col p2-hi"><FaCircleCheck className="p-yes" /></div>
+                <div className="p2-col">{f.free ? <FaCheck className="p-yes" /> : <FaLock className="p-no" />}</div>
+                <div className="p2-col p2-hi"><FaCheck className="p-yes" /></div>
               </div>
             ))}
             <div className="p2-row p2-footrow">
@@ -140,20 +139,16 @@ export default function Membership() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container narrow">
+      {/* Questions: full background photo + frosted accordion (concept 2 of "Questions") */}
+      <section className="f2" style={{ backgroundImage: `url(${px(IMG.crowdDay, 1920)})` }}>
+        <div className="f2-overlay" />
+        <div className="container f2-inner">
           <div className="section-head center-head">
-            <span className="eyebrow">Questions</span>
-            <h2>Good to know</h2>
+            <span className="eyebrow eyebrow-light">Questions</span>
+            <h2 className="f2-title">Everything you need to know</h2>
           </div>
-          <div className="faq">
-            {FAQ.map(([q, a]) => (
-              <details key={q}>
-                <summary>{q}</summary>
-                <p>{a}</p>
-              </details>
-            ))}
-          </div>
+          <Accordion variant="f-glass" />
+          <p className="f2-foot">Can&rsquo;t find your answer? <Link to="/contact-us">Contact us</Link></p>
         </div>
       </section>
     </>
