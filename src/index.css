@@ -749,8 +749,8 @@ p { margin: 0 0 1em; }
 .f-item.open .f-a { grid-template-rows: 1fr; }
 .f-a > div { overflow: hidden; }
 .f-a p { margin: 0; padding: 0 22px 20px; color: var(--muted); }
-.f-glass .f-item { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; }
-.f-glass .f-item.open { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.16); }
+.f-glass .f-item { background: rgba(255,255,255,0.1); border: 0; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff; }
+.f-glass .f-item.open { border: 0; background: rgba(255,255,255,0.18); }
 .f-glass .f-a p { color: rgba(255,255,255,0.85); }
 .f-glass .f-pm { background: rgba(255,255,255,0.2); }
 .f-glass .f-pm::before, .f-glass .f-pm::after { background: #fff; }
