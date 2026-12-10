@@ -857,3 +857,54 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) { .m5 { grid-template-columns: 1fr; } .m5-preview { min-height: 0; padding: 20px; } }
 .m5-points li > svg { width: 16px; height: 16px; }
 .m5-row.locked svg { width: 12px; height: 12px; color: var(--muted); text-shadow: none; }
+
+/* ========== CONTACT (concept 1) ========== */
+/* Shared form */
+.c-form { background: #fff; border-radius: 24px; padding: clamp(24px, 3vw, 36px); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 14px; }
+.c-form h3 { font-size: 1.4rem; margin: 0 0 4px; }
+.c-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.c-row > * { min-width: 0; }
+.c-field { display: flex; flex-direction: column; gap: 6px; font-weight: 500; font-size: 0.9rem; }
+.c-field input, .c-field select, .c-field textarea { font: inherit; font-weight: 500; padding: 13px 16px; border: 0; border-radius: 14px; background: var(--soft); color: var(--ink); width: 100%; min-width: 0; transition: box-shadow 0.2s, background 0.2s; }
+.c-field input:focus, .c-field select:focus, .c-field textarea:focus { outline: none; background: #fff; box-shadow: 0 6px 16px rgba(20, 20, 20, 0.08); }
+.c-check { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; cursor: pointer; }
+.c-check input { width: 18px; height: 18px; accent-color: var(--red-ink); }
+.c-form .btn svg { width: 15px; height: 15px; }
+.c-done { align-items: center; text-align: center; padding: 48px 32px; }
+.c-done-icon { width: 60px; height: 60px; border-radius: 50%; background: #e9f7ef; color: var(--green); display: grid; place-items: center; font-size: 1.4rem; }
+.c-done p { color: var(--muted); margin: 0; }
+/* dark variant */
+.c-dark { background: rgba(15,15,15,0.5); border: 1px solid rgba(255,255,255,0.14); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); color: #fff; box-shadow: 0 30px 70px rgba(0,0,0,0.4); }
+.c-dark .c-field input, .c-dark .c-field select, .c-dark .c-field textarea { background: rgba(255,255,255,0.1); color: #fff; }
+.c-dark .c-field select option { color: var(--ink); }
+.c-dark .c-field input:focus, .c-dark .c-field textarea:focus { background: rgba(255,255,255,0.16); }
+.c-dark h3 { color: #fff; }
+.c-dark.c-done p { color: rgba(255,255,255,0.8); }
+@media (max-width: 560px) { .c-row { grid-template-columns: 1fr; } }
+
+/* Shared info list */
+.c-info { display: flex; flex-direction: column; gap: 22px; }
+.c-info-item { display: flex; gap: 14px; }
+.c-info-icon { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--red-tint); color: var(--red-ink); display: grid; place-items: center; }
+.c-info-item strong { display: block; font-weight: 600; }
+.c-info-item p { margin: 2px 0 0; color: var(--muted); font-size: 0.95rem; }
+.c-info-light .c-info-icon { background: rgba(255,255,255,0.16); color: #fff; }
+.c-info-light strong { color: #fff; }
+.c-info-light p { color: rgba(255,255,255,0.82); }
+.c-info-light a { color: #fff; text-decoration: underline; }
+
+/* C1 */
+.c1 { display: grid; grid-template-columns: 0.9fr 1.1fr; background: #fff; border-radius: 32px; overflow: hidden; box-shadow: var(--shadow-lg); }
+.c1-photo { position: relative; background: center / cover; color: #fff; display: flex; align-items: flex-start; min-height: 560px; }
+.c1-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,0.9), rgba(10,10,10,0.35)); }
+.c1-inner { position: relative; padding: 36px; }
+.c1-inner h2 { color: #fff; font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 24px; }
+.c1 .c-form { box-shadow: none; border-radius: 0; justify-content: center; padding: 44px; }
+@media (max-width: 860px) { .c1 { grid-template-columns: 1fr; } .c1-photo { min-height: 420px; } }
+
+/* Topic dropdown inside the contact form: same look as the other fields, no focus border on click */
+.c-field .dd-trigger { background: var(--soft); border-radius: 14px; padding: 13px 16px; font-weight: 500; }
+.c-field .dd.is-open .dd-trigger { background: #fff; box-shadow: 0 6px 16px rgba(20, 20, 20, 0.08); }
+.c-field .dd-panel { width: 100%; }
+.c-dark .c-field .dd-trigger { background: rgba(255,255,255,0.1); color: #fff; }
+.aside-cta .aside-login { margin: 16px 0 0; }

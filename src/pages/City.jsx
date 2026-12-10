@@ -103,7 +103,7 @@ export default function City() {
                 <Link to={user ? '/membership' : '/signup'} className="btn btn-primary btn-block">
                   {user ? 'Unlock full access' : 'Sign up'}
                 </Link>
-                {!user && <p className="small center">Already a member? <Link to="/login">Log in</Link></p>}
+                {!user && <p className="small center aside-login">Already a member? <Link to="/login">Log in</Link></p>}
               </div>
             )}
             <div className="aside-card">
