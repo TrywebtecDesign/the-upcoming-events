@@ -980,3 +980,9 @@ html, body { overflow-x: clip; }
 .loop-chip svg, .loop-box .lo-trust svg { width: 13px; height: 13px; }
 .loop-box .lo-form { margin-top: 0; }
 @media (max-width: 860px) { .loop-box { grid-template-columns: 1fr; } }
+
+/* Keep open dropdowns above the animated hero content and the section below the hero. */
+.hero, .page-hero, .city-hero, .event-hero { z-index: 2; }
+.picker { position: relative; z-index: 20; }
+.dd.is-open { z-index: 30; }
+.city-aside { z-index: 5; }
