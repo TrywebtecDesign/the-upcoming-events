@@ -460,7 +460,8 @@ p { margin: 0 0 1em; }
 /* States */
 .state-groups { columns: 4 220px; column-gap: 32px; margin-top: 24px; }
 .state-group { break-inside: avoid; margin-bottom: 24px; display: flex; gap: 14px; }
-.state-letter { font-size: 1.5rem; font-weight: 800; color: var(--red); width: 28px; flex: none; line-height: 1.3; }
+/* Line height matches the first state row (6px + 25.6px + 6px) so the letter sits on the same line. */
+.state-letter { font-size: 1.5rem; font-weight: 500; color: var(--red); width: 28px; flex: none; line-height: 37.6px; }
 .state-group ul { list-style: none; margin: 0; padding: 0; flex: 1; }
 .state-group a { color: var(--ink); font-weight: 600; display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .state-group a:hover { color: var(--red-ink); text-decoration: none; }
