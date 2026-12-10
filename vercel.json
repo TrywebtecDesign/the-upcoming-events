@@ -6,13 +6,13 @@
     { "source": "/about-3", "destination": "/about", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/events/:id", "destination": "/app.html" },
-    { "source": "/account", "destination": "/app.html" },
-    { "source": "/organizer", "destination": "/app.html" },
-    { "source": "/login", "destination": "/app.html" },
-    { "source": "/signup", "destination": "/app.html" },
-    { "source": "/concepts", "destination": "/app.html" },
-    { "source": "/concepts/:set", "destination": "/app.html" }
+    { "source": "/events/:id", "destination": "/app" },
+    { "source": "/account", "destination": "/app" },
+    { "source": "/organizer", "destination": "/app" },
+    { "source": "/login", "destination": "/app" },
+    { "source": "/signup", "destination": "/app" },
+    { "source": "/concepts", "destination": "/app" },
+    { "source": "/concepts/:set", "destination": "/app" }
   ],
   "headers": [
     {
