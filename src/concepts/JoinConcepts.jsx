@@ -1,178 +1,169 @@
 import { Link } from 'react-router-dom'
+import { FaPizzaSlice, FaTrophy, FaChalkboardUser, FaArrowRight } from 'react-icons/fa6'
 import { px, IMG } from '../data/images'
-import { IconStar, IconHeart, IconUser, IconArrow } from '../components/Icons'
 
+// "Join the movement" as a boxed call-to-action (container width), not a full-bleed section.
+const EYEBROW = 'Join the movement'
 const TITLE = 'Celebrating local heroes'
-const TEXT =
-  'Our 1st annual Slice of Excellence Teacher Appreciation Award recognizes local teachers who go above and beyond, and highlights community events that bring students together.'
+const SHORT = 'Nominate a teacher for our 1st annual Slice of Excellence award and help us throw their class a pizza party.'
 
-const Buttons = ({ light = false }) => (
-  <div className="btn-pair">
-    <Link to="/contact-us" className={`btn btn-lg ${light ? 'btn-light' : 'btn-primary'}`}>Nominate a teacher</Link>
+const Btns = ({ light = false }) => (
+  <div className="b-btns">
+    <Link to="/contact-us" className={`btn btn-lg ${light ? 'btn-light' : 'btn-primary'}`}>Nominate a teacher <FaArrowRight /></Link>
     <Link to="/membership" className={`btn btn-lg ${light ? 'btn-ghost-light' : 'btn-outline'}`}>Become a member</Link>
   </div>
 )
 
-// 1 — Full-bleed photo
-function J1() {
-  return (
-    <section className="j1" style={{ backgroundImage: `url(${px(IMG.handsUp, 1920)})` }}>
-      <div className="j1-overlay" />
-      <div className="container j1-inner">
-        <span className="eyebrow eyebrow-light">Join the movement</span>
-        <h2>{TITLE}</h2>
-        <p>{TEXT}</p>
-        <div className="j1-btns"><Buttons light /></div>
-      </div>
-    </section>
-  )
-}
+const Wrap = ({ children, soft = false }) => (
+  <section className={`cv-section ${soft ? 'section-soft' : ''}`}><div className="container">{children}</div></section>
+)
 
-// 2 — Red with diagonal photo
-function J2() {
+// 1 — Photo box, text left, buttons right
+function B1() {
   return (
-    <section className="j2">
-      <div className="j2-img" style={{ backgroundImage: `url(${px(IMG.teacher, 1200)})` }} />
-      <div className="container">
-        <div className="j2-copy">
-          <span className="j2-eyebrow">Join the movement</span>
+    <Wrap>
+      <div className="b1" style={{ backgroundImage: `url(${px(IMG.handsUp, 1600)})` }}>
+        <div className="b1-copy">
+          <span className="eyebrow eyebrow-light">{EYEBROW}</span>
           <h2>{TITLE}</h2>
-          <p>{TEXT}</p>
-          <Buttons light />
+          <p>{SHORT}</p>
         </div>
+        <Btns light />
       </div>
-    </section>
+    </Wrap>
   )
 }
 
-// 3 — Horizontal card
-function J3() {
+// 2 — Red gradient box with photo cut-out and decorative rings
+function B2() {
   return (
-    <section className="cv-section section-soft">
-      <div className="container">
-        <div className="j3-card">
-          <div className="j3-img">
-            <img src={px(IMG.teacher2, 900)} alt="" />
-            <span className="j3-badge">1st annual</span>
-          </div>
-          <div className="j3-body">
-            <span className="eyebrow">Join the movement</span>
-            <h2>Slice of Excellence</h2>
-            <p>{TEXT}</p>
-            <p className="muted">One slice, one smile, one event at a time.</p>
-            <Buttons />
-          </div>
+    <Wrap soft>
+      <div className="b2">
+        <svg className="b2-rings" viewBox="0 0 400 400" aria-hidden="true">
+          {[60, 110, 160, 210].map((r) => <circle key={r} cx="0" cy="400" r={r} fill="none" stroke="#fff" strokeOpacity="0.14" />)}
+        </svg>
+        <div className="b2-copy">
+          <span className="b-chip">{EYEBROW}</span>
+          <h2>{TITLE}</h2>
+          <p>{SHORT}</p>
+          <Btns light />
         </div>
+        <div className="b2-img"><img src={px(IMG.teacher, 900)} alt="" /></div>
       </div>
-    </section>
+    </Wrap>
   )
 }
 
-// 4 — Three steps
-function J4() {
+// 3 — Dark box, centred, teacher avatars
+function B3() {
+  return (
+    <Wrap>
+      <div className="b3">
+        <svg className="b3-wave" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+          {Array.from({ length: 8 }, (_, i) => (
+            <path key={i} d={`M0 ${200 + i * 12} C 300 ${120 + i * 14}, 600 ${280 + i * 8}, 1200 ${150 + i * 14}`} fill="none" stroke="#fe3231" strokeOpacity={0.12 + i * 0.02} />
+          ))}
+        </svg>
+        <div className="b3-avatars" aria-hidden="true">
+          {[IMG.teacher, IMG.teacher2, IMG.teacher3, IMG.handsUp].map((id) => <img key={id} src={px(id, 160)} alt="" />)}
+          <span>+</span>
+        </div>
+        <span className="eyebrow">{EYEBROW}</span>
+        <h2 className="cv-white">{TITLE}</h2>
+        <p>{SHORT}</p>
+        <Btns light />
+      </div>
+    </Wrap>
+  )
+}
+
+// 4 — Split box: photo half, red half
+function B4() {
+  return (
+    <Wrap soft>
+      <div className="b4">
+        <div className="b4-img" style={{ backgroundImage: `url(${px(IMG.teacher3, 1000)})` }}>
+          <span className="b4-badge"><FaTrophy /> 1st annual</span>
+        </div>
+        <div className="b4-copy">
+          <span className="b-chip">{EYEBROW}</span>
+          <h2>{TITLE}</h2>
+          <p>{SHORT}</p>
+          <Btns light />
+        </div>
+      </div>
+    </Wrap>
+  )
+}
+
+// 5 — White box with gradient border and overlapping round photo
+function B5() {
+  return (
+    <Wrap>
+      <div className="b5">
+        <div className="b5-photo"><img src={px(IMG.teacher2, 500)} alt="" /><span><FaPizzaSlice /></span></div>
+        <div className="b5-copy">
+          <span className="eyebrow">{EYEBROW}</span>
+          <h2>{TITLE}</h2>
+          <p>{SHORT}</p>
+        </div>
+        <Btns />
+      </div>
+    </Wrap>
+  )
+}
+
+// 6 — Photo box with frosted panel and 3 mini steps
+function B6() {
   const steps = [
-    { icon: IconUser, t: 'Nominate', d: 'Tell us about a teacher who goes above and beyond.' },
-    { icon: IconStar, t: 'Vote', d: 'The community votes for this year’s winner.' },
-    { icon: IconHeart, t: 'Celebrate', d: 'We sponsor a pizza party for the winning class.' },
+    [FaChalkboardUser, 'Nominate'],
+    [FaTrophy, 'Vote'],
+    [FaPizzaSlice, 'Celebrate'],
   ]
   return (
-    <section className="cv-section cv-dark">
-      <div className="container">
-        <div className="j4-head">
-          <div>
-            <span className="eyebrow">Join the movement</span>
-            <h2 className="cv-white">Slice of Excellence: {TITLE.toLowerCase()}</h2>
-          </div>
-          <Link to="/contact-us" className="btn btn-primary btn-lg">Nominate a teacher <IconArrow width={18} height={18} /></Link>
-        </div>
-        <div className="j4-steps">
-          {steps.map((s, i) => (
-            <div key={s.t} className="j4-step">
-              <span className="j4-n">{i + 1}</span>
-              <s.icon width={28} height={28} />
-              <h3>{s.t}</h3>
-              <p>{s.d}</p>
-            </div>
-          ))}
-          <div className="j4-photo" style={{ backgroundImage: `url(${px(IMG.pizza, 700)})` }} />
-        </div>
-      </div>
-    </section>
-  )
-}
-
-// 5 — 50/50 split
-function J5() {
-  return (
-    <section className="j5">
-      <div className="j5-img" style={{ backgroundImage: `url(${px(IMG.teacher3, 1200)})` }} />
-      <div className="j5-copy">
-        <span className="j2-eyebrow">Join the movement</span>
-        <h2>{TITLE}</h2>
-        <p>{TEXT}</p>
-        <Buttons light />
-      </div>
-    </section>
-  )
-}
-
-// 6 — Marquee
-function J6() {
-  const words = ['Teachers', 'Students', 'Community', 'One slice at a time', 'Local heroes']
-  const line = [...words, ...words, ...words]
-  return (
-    <section className="cv-section j6">
-      <div className="container j6-top">
-        <span className="eyebrow">Join the movement</span>
-        <h2>Celebrate the teachers who make <span className="hl-ink">your city</span> better.</h2>
-        <p className="lead">{TEXT}</p>
-        <Buttons />
-      </div>
-      <div className="j6-marquee" aria-hidden="true">
-        <div className="j6-track">
-          {line.map((w, i) => <span key={i}>{w}<b>&bull;</b></span>)}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-// 7 — Polaroid collage
-function J7() {
-  const pics = [
-    [IMG.teacher, 'Teachers'],
-    [IMG.pizza, 'Pizza party'],
-    [IMG.handsUp, 'Students'],
-  ]
-  return (
-    <section className="cv-section section-soft">
-      <div className="container j7">
-        <div>
-          <span className="eyebrow">Join the movement</span>
+    <Wrap soft>
+      <div className="b6" style={{ backgroundImage: `url(${px(IMG.teacher, 1600)})` }}>
+        <div className="b6-panel">
+          <span className="eyebrow eyebrow-light">{EYEBROW}</span>
           <h2>{TITLE}</h2>
-          <p>{TEXT}</p>
-          <p className="muted">One slice, one smile, one event at a time.</p>
-          <Buttons />
-        </div>
-        <div className="j7-collage" aria-hidden="true">
-          {pics.map(([id, cap], i) => (
-            <figure key={id} className={`j7-p j7-p${i}`}>
-              <img src={px(id, 500)} alt="" />
-              <figcaption>{cap}</figcaption>
-            </figure>
-          ))}
+          <p>{SHORT}</p>
+          <div className="b6-steps">
+            {steps.map(([Icon, t], i) => (
+              <div key={t}><span><Icon /></span><small>0{i + 1}</small><strong>{t}</strong></div>
+            ))}
+          </div>
+          <Btns light />
         </div>
       </div>
-    </section>
+    </Wrap>
+  )
+}
+
+// 7 — Ticket / coupon box
+function B7() {
+  return (
+    <Wrap>
+      <div className="b7">
+        <div className="b7-stub" style={{ backgroundImage: `url(${px(IMG.pizza, 700)})` }}>
+          <div><FaPizzaSlice /><strong>Slice of Excellence</strong><span>Teacher Appreciation Award</span></div>
+        </div>
+        <div className="b7-body">
+          <span className="eyebrow">{EYEBROW}</span>
+          <h2>{TITLE}</h2>
+          <p>{SHORT}</p>
+          <Btns />
+        </div>
+      </div>
+    </Wrap>
   )
 }
 
 export const JOIN_CONCEPTS = [
-  { name: 'Full-bleed photo', desc: 'Classroom photo across the full width with a dark overlay.', Component: J1 },
-  { name: 'Red with angled photo', desc: 'Brand-red block with a photo cut on a diagonal.', Component: J2 },
-  { name: 'Feature card', desc: 'White card with photo, "1st annual" badge and copy.', Component: J3 },
-  { name: 'How it works: 3 steps', desc: 'Dark section: Nominate, Vote, Celebrate, plus a photo.', Component: J4 },
-  { name: '50/50 split', desc: 'Half photo, half red panel with the message.', Component: J5 },
-  { name: 'Moving word band', desc: 'Big headline with a scrolling band of words underneath.', Component: J6 },
-  { name: 'Photo collage', desc: 'Three tilted snapshot photos beside the copy.', Component: J7 },
+  { name: 'Photo box', desc: 'Rounded box with a classroom photo; copy left, buttons right.', Component: B1 },
+  { name: 'Red box + photo cut-out', desc: 'Brand-red gradient box, decorative rings, photo inset on the right.', Component: B2 },
+  { name: 'Dark box + teacher avatars', desc: 'Centred dark banner with a row of teacher photos and red line art.', Component: B3 },
+  { name: 'Split box', desc: 'Half photo with "1st annual" badge, half red with the message.', Component: B4 },
+  { name: 'Bordered card + round photo', desc: 'White card with a gradient border and a round photo with pizza badge.', Component: B5 },
+  { name: 'Photo + frosted panel', desc: 'Photo box with a frosted panel: Nominate, Vote, Celebrate.', Component: B6 },
+  { name: 'Award ticket', desc: 'Coupon-style box with a pizza stub and perforated edge.', Component: B7 },
 ]

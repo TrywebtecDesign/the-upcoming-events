@@ -1,16 +1,28 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-import { IconCheck, IconUser, IconLock, IconCalendar, IconHeart } from '../components/Icons'
-import { px, IMG, MEMBERSHIP_IMAGE } from '../data/images'
+import { IconCheck } from '../components/Icons'
+import {
+  FaUserPlus, FaUnlockKeyhole, FaMapLocationDot, FaHeartCircleCheck,
+  FaStar, FaEarthAmericas, FaCalendarDays, FaTicket, FaHeart, FaCircleCheck, FaLock,
+} from 'react-icons/fa6'
+import { MEMBERSHIP_IMAGE } from '../data/images'
 import { useAuth } from '../lib/store'
 import { useSeo } from '../lib/seo'
 
 const STEPS = [
-  { icon: IconUser, title: 'Create your free account', text: 'Name, email and password. No card needed for this step.', meta: 'Under 1 minute' },
-  { icon: IconLock, title: 'Unlock full access', text: '$19.99 a year through Authorize.net’s secure checkout. Cancel anytime.', meta: 'Secure checkout' },
-  { icon: IconCalendar, title: 'Explore your city', text: 'Every event by date and category, in any city we cover, starting right away.', meta: 'Instant access' },
-  { icon: IconHeart, title: 'Pick your favourites', text: 'Choose about three categories and see those events highlighted first.', meta: 'Change anytime' },
+  { icon: FaUserPlus, title: 'Create your free account', text: 'Name, email and password. No card needed for this step.', meta: 'Under 1 minute' },
+  { icon: FaUnlockKeyhole, title: 'Unlock full access', text: '$19.99 a year through Authorize.net’s secure checkout. Cancel anytime.', meta: 'Secure checkout' },
+  { icon: FaMapLocationDot, title: 'Explore your city', text: 'Every event by date and category, in any city we cover, starting right away.', meta: 'Instant access' },
+  { icon: FaHeartCircleCheck, title: 'Pick your favourites', text: 'Choose about three categories and see those events highlighted first.', meta: 'Change anytime' },
+]
+
+const FEATURES = [
+  { icon: FaStar, label: 'Weekly featured events (5 per city)', text: 'Picked by our team, refreshed every week.', free: true },
+  { icon: FaEarthAmericas, label: 'Every event in every city', text: 'Full lists for 450+ cities, not just five.', free: false },
+  { icon: FaCalendarDays, label: 'Date calendar and category filters', text: 'Find something for tonight or next weekend.', free: false },
+  { icon: FaTicket, label: 'Full event details, tickets and links', text: 'Times, venues, tickets, videos and sponsors.', free: false },
+  { icon: FaHeart, label: 'Favourite categories highlighted', text: 'Your picks first, in every city.', free: false },
 ]
 
 const FAQ = [
@@ -47,69 +59,76 @@ export default function Membership() {
         <p className="hero-sub">Full access to every event in every city we cover. $19.99 a year, cancel anytime.</p>
       </PageHero>
 
-      <section className="section">
-        <div className="container members">
-          <div className="members-copy">
-            <img className="members-banner" src={px(IMG.couple, 1100)} alt="Two friends enjoying an evening out" loading="lazy" />
+      {/* What members get: premium comparison table (concept 2 of "Free vs member + price") */}
+      <section className="section section-soft join-anchor" id="join">
+        <div className="container">
+          <div className="section-head center-head">
             <span className="eyebrow">What members get</span>
             <h2>Free visitors see five events. Members see them all.</h2>
-            <table className="compare-table">
-              <thead>
-                <tr><th></th><th>Free visitor</th><th>Member</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Weekly featured events (5 per city)</td><td><IconCheck /></td><td><IconCheck /></td></tr>
-                <tr><td>Every event in every city</td><td>&mdash;</td><td><IconCheck /></td></tr>
-                <tr><td>Date calendar and category filters</td><td>&mdash;</td><td><IconCheck /></td></tr>
-                <tr><td>Full event details, tickets and links</td><td>&mdash;</td><td><IconCheck /></td></tr>
-                <tr><td>Favourite categories highlighted</td><td>&mdash;</td><td><IconCheck /></td></tr>
-              </tbody>
-            </table>
           </div>
-          <div className="price-card" id="join">
-            <span className="price-label">Full access</span>
-            <p className="price-big"><sup>$</sup>19.99<span>/year</span></p>
-            <p className="price-note">Renews yearly. Cancel anytime.</p>
-            {user?.member ? (
-              <>
-                <p className="status-ok"><IconCheck /> You&rsquo;re a member</p>
-                <Link to="/account" className="btn btn-dark btn-block">My account</Link>
-              </>
-            ) : user ? (
-              <>
-                <button className="btn btn-primary btn-block btn-lg" onClick={pay} disabled={paying}>
-                  {paying ? 'Opening secure checkout…' : 'Unlock full access'}
-                </button>
-                <p className="small center muted">Secure payment by Authorize.net</p>
-              </>
-            ) : (
-              <>
-                <Link to="/signup?next=membership" className="btn btn-primary btn-block btn-lg">Sign up</Link>
-                <p className="small center">Already a member? <Link to="/login">Log in</Link></p>
-              </>
-            )}
+          <div className="p2">
+            <div className="p2-row p2-headrow">
+              <div />
+              <div className="p2-col"><strong>Free</strong><span>$0</span></div>
+              <div className="p2-col p2-hi p2-hi-top">
+                <span className="p2-tag">Recommended</span>
+                <strong>Member</strong>
+                <span>$19.99/yr</span>
+              </div>
+            </div>
+            {FEATURES.map((f) => (
+              <div key={f.label} className="p2-row">
+                <div className="p2-feat"><f.icon /><div><strong>{f.label}</strong><small>{f.text}</small></div></div>
+                <div className="p2-col">{f.free ? <FaCircleCheck className="p-yes" /> : <FaLock className="p-no" />}</div>
+                <div className="p2-col p2-hi"><FaCircleCheck className="p-yes" /></div>
+              </div>
+            ))}
+            <div className="p2-row p2-footrow">
+              <div className="p2-note">Renews yearly. Cancel anytime.<br />Secure payment by Authorize.net.</div>
+              <div className="p2-col"><Link to="/states" className="text-link">Browse free</Link></div>
+              <div className="p2-col p2-hi p2-hi-bottom">
+                {user?.member ? (
+                  <>
+                    <span className="status-ok small"><IconCheck width={16} height={16} /> You&rsquo;re a member</span>
+                    <Link to="/account" className="btn btn-dark btn-block btn-sm">My account</Link>
+                  </>
+                ) : user ? (
+                  <button className="btn btn-primary btn-block" onClick={pay} disabled={paying}>
+                    {paying ? 'Opening checkout…' : 'Unlock access'}
+                  </button>
+                ) : (
+                  <Link to="/signup?next=membership" className="btn btn-primary btn-block">Sign up</Link>
+                )}
+              </div>
+            </div>
           </div>
+          {!user && <p className="small center p-login">Already a member? <Link to="/login">Log in</Link></p>}
         </div>
       </section>
 
-      <section className="section section-soft">
+      {/* How it works: curved-path timeline (concept 1 of "How it works") */}
+      <section className="section dotted-bg">
         <div className="container">
           <div className="section-head center-head">
             <span className="eyebrow">How it works</span>
             <h2>Four steps to your next plan</h2>
           </div>
-          <ol className="timeline">
+          <ol className="t1">
+            <svg className="t1-path" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="t1g-live" x1="0" x2="1">
+                  <stop offset="0" stopColor="#d81b1a" />
+                  <stop offset="1" stopColor="#141414" />
+                </linearGradient>
+              </defs>
+              <path d="M60 60 C 200 60 220 180 375 180 S 540 60 625 60 S 800 180 940 180" fill="none" stroke="url(#t1g-live)" strokeWidth="3" strokeDasharray="10 10" />
+            </svg>
             {STEPS.map((s, i) => (
-              <li key={s.title} className="tl-step">
-                <div className="tl-node" aria-hidden="true">
-                  <s.icon />
-                </div>
-                <div className="tl-body">
-                  <span className="tl-label">Step {String(i + 1).padStart(2, '0')}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
-                  <span className="tl-meta">{s.meta}</span>
-                </div>
+              <li key={s.title} className={`t1-step ${i % 2 ? 'low' : ''}`}>
+                <div className="t1-node" aria-hidden="true"><s.icon /><span>{String(i + 1).padStart(2, '0')}</span></div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+                <span className="tl-meta">{s.meta}</span>
               </li>
             ))}
           </ol>
