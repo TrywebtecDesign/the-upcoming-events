@@ -19,7 +19,16 @@ export default function About() {
 
   return (
     <>
-      <PageHero eyebrow="About us" title="Great events happen every day. Don&rsquo;t be the last to know." image={ABOUT_IMAGE} />
+      <PageHero eyebrow="About us" title="Great events happen every day. Don&rsquo;t be the last to know." image={ABOUT_IMAGE}>
+        <p className="hero-sub">
+          We bring every concert, pop-up, open house, market and family day in your city into one place, so you never
+          miss what&rsquo;s happening near you.
+        </p>
+        <div className="hero-ctas">
+          <Link to="/states" className="btn btn-primary btn-lg">Explore events</Link>
+          <Link to="/membership" className="btn btn-ghost-light btn-lg">How membership works</Link>
+        </div>
+      </PageHero>
 
       <section className="section">
         <div className="container split">

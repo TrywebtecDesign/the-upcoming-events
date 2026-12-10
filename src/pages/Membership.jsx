@@ -2,15 +2,15 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import { IconCheck, IconUser, IconLock, IconCalendar, IconHeart } from '../components/Icons'
-import { MEMBERSHIP_IMAGE } from '../data/images'
+import { px, IMG, MEMBERSHIP_IMAGE } from '../data/images'
 import { useAuth } from '../lib/store'
 import { useSeo } from '../lib/seo'
 
 const STEPS = [
-  { icon: IconUser, title: 'Create your free account', text: 'Name, email and password. Takes under a minute.' },
-  { icon: IconLock, title: 'Unlock full access', text: '$19.99 a year, paid securely through Authorize.net. Cancel anytime.' },
-  { icon: IconCalendar, title: 'Explore your city', text: 'Every event by date and category, in any city we cover.' },
-  { icon: IconHeart, title: 'Pick your favourites', text: 'Choose about three categories and see those events first.' },
+  { icon: IconUser, title: 'Create your free account', text: 'Name, email and password. No card needed for this step.', meta: 'Under 1 minute' },
+  { icon: IconLock, title: 'Unlock full access', text: '$19.99 a year through Authorize.net’s secure checkout. Cancel anytime.', meta: 'Secure checkout' },
+  { icon: IconCalendar, title: 'Explore your city', text: 'Every event by date and category, in any city we cover, starting right away.', meta: 'Instant access' },
+  { icon: IconHeart, title: 'Pick your favourites', text: 'Choose about three categories and see those events highlighted first.', meta: 'Change anytime' },
 ]
 
 const FAQ = [
@@ -50,6 +50,7 @@ export default function Membership() {
       <section className="section">
         <div className="container members">
           <div className="members-copy">
+            <img className="members-banner" src={px(IMG.couple, 1100)} alt="Two friends enjoying an evening out" loading="lazy" />
             <span className="eyebrow">What members get</span>
             <h2>Free visitors see five events. Members see them all.</h2>
             <table className="compare-table">
@@ -97,15 +98,25 @@ export default function Membership() {
             <span className="eyebrow">How it works</span>
             <h2>Four steps to your next plan</h2>
           </div>
-          <div className="steps">
+          <ol className="timeline">
             {STEPS.map((s, i) => (
-              <div key={s.title} className="step">
-                <span className="step-num">{i + 1}</span>
-                <s.icon />
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
+              <li key={s.title} className="tl-step">
+                <div className="tl-node" aria-hidden="true">
+                  <s.icon />
+                </div>
+                <div className="tl-body">
+                  <span className="tl-label">Step {String(i + 1).padStart(2, '0')}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <span className="tl-meta">{s.meta}</span>
+                </div>
+              </li>
             ))}
+          </ol>
+          <div className="center tl-cta">
+            <Link to={user ? '/membership#join' : '/signup?next=membership'} className="btn btn-primary btn-lg">
+              {user?.member ? 'Explore events' : 'Start with step 1'}
+            </Link>
           </div>
         </div>
       </section>

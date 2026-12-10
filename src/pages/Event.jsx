@@ -45,6 +45,9 @@ export default function Event() {
           </nav>
           <span className="tag">{event.category}</span>
           <h1>{event.title}</h1>
+          <p className="hero-sub">
+            {formatDate(event.date, { weekday: 'long', month: 'long', day: 'numeric' })} at {event.time} · {event.venue}, {city.name}
+          </p>
         </div>
       </section>
       <section className="section">

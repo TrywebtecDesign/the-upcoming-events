@@ -15,6 +15,12 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import Legal from './pages/Legal'
 import NotFound from './pages/NotFound'
+import { lazy, Suspense } from 'react'
+
+// Design-review pages, loaded only when opened.
+const ConceptsIndex = lazy(() => import('./pages/Concepts').then((m) => ({ default: m.ConceptsIndex })))
+const ConceptSet = lazy(() => import('./pages/Concepts').then((m) => ({ default: m.ConceptSet })))
+const wrap = (el) => <Suspense fallback={<div className="section container">Loading…</div>}>{el}</Suspense>
 
 export default function App() {
   return (
@@ -38,6 +44,8 @@ export default function App() {
               <Route path="contact-us" element={<Contact />} />
               <Route path="privacy-policy" element={<Legal doc="privacy" />} />
               <Route path="terms-of-use" element={<Legal doc="terms" />} />
+              <Route path="concepts" element={wrap(<ConceptsIndex />)} />
+              <Route path="concepts/:set" element={wrap(<ConceptSet />)} />
               {/* Old Wix URLs (also 301-redirected in vercel.json) */}
               <Route path="blank" element={<Navigate to="/membership" replace />} />
               <Route path="about-3" element={<Navigate to="/about" replace />} />

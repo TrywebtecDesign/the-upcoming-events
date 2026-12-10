@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import LocationPicker from '../components/LocationPicker'
 import { EventCard } from '../components/EventCard'
-import StayInLoop from '../components/StayInLoop'
+import LoopAndOrganizers from '../components/LoopAndOrganizers'
 import { IconArrow, IconCheck, IconLock, IconLayers, IconCalendar, IconHeart, IconGlobe } from '../components/Icons'
 import { featuredFor, lockedCount } from '../data/events'
 import { DEFAULT_CITY, getCity } from '../data/places'
 import { HIGHLIGHT_CATEGORIES } from '../data/categories'
-import { px, HERO_IMAGE, ORGANIZER_IMAGE } from '../data/images'
+import { px, cityHero, HERO_IMAGE, WHY_IMAGE, MEMBERS_IMAGE } from '../data/images'
 import { useSeo } from '../lib/seo'
 import { useAuth } from '../lib/store'
 
@@ -80,7 +80,7 @@ export default function Home() {
             {events.map((e) => (
               <EventCard key={e.id} event={e} />
             ))}
-            <div className="more-card">
+            <div className="more-card" style={{ backgroundImage: `url(${px(cityHero(city), 900)})` }}>
               <IconLock width={28} height={28} />
               <p className="more-num">+{lockedCount(city)}</p>
               <p>more events in {c.name} for members</p>
@@ -98,7 +98,14 @@ export default function Home() {
 
       {/* 3. The problem, solved */}
       <section className="section section-soft">
-        <div className="container split">
+        <div className="container why">
+          <div className="why-media">
+            <img src={px(WHY_IMAGE, 1000)} alt="Shoppers at a local outdoor market" loading="lazy" />
+            <div className="why-badge">
+              <span className="why-badge-num">42</span>
+              <span>kinds of events, from pop-ups and open houses to concerts</span>
+            </div>
+          </div>
           <div>
             <span className="eyebrow">Why The Upcoming Events</span>
             <h2>Too many sites. Posts buried by the algorithm. <span className="hl-ink">Now it&rsquo;s one place.</span></h2>
@@ -110,8 +117,7 @@ export default function Home() {
               And we don&rsquo;t stop at concerts and festivals. If it has a location, a date and a time, it belongs here:
               the pop-up down the street, Sunday&rsquo;s open house, the kids&rsquo; science morning.
             </p>
-          </div>
-          <div className="compare">
+            <div className="compare">
             <div className="compare-col compare-bad">
               <h3>Without us</h3>
               <ul>
@@ -127,6 +133,7 @@ export default function Home() {
                 <li><IconCheck width={18} height={18} /> Every kind of event, not just tickets</li>
                 <li><IconCheck width={18} height={18} /> Your favourite categories first</li>
               </ul>
+            </div>
             </div>
           </div>
         </div>
@@ -153,31 +160,22 @@ export default function Home() {
               <div className="benefit"><IconLayers /><div><h3>All the details</h3><p>Times, venues, tickets, links and videos for every event.</p></div></div>
             </div>
           </div>
-          <div className="price-card">
-            <span className="price-label">Full access</span>
-            <p className="price-big"><sup>$</sup>19.99<span>/year</span></p>
-            <p className="price-note">Less than a movie ticket. Cancel anytime.</p>
-            <Link to={user ? '/membership' : '/signup'} className="btn btn-primary btn-block btn-lg">Sign up</Link>
-            <Link to="/membership" className="text-link center">How membership works</Link>
+          <div className="members-visual">
+            <img src={px(MEMBERS_IMAGE, 900)} alt="A member checking events on her phone in the city" loading="lazy" />
+            <div className="price-card">
+              <span className="price-label">Full access</span>
+              <p className="price-big"><sup>$</sup>19.99<span>/year</span></p>
+              <p className="price-note">Less than a movie ticket. Cancel anytime.</p>
+              <Link to={user ? '/membership' : '/signup'} className="btn btn-primary btn-block btn-lg">Sign up</Link>
+              <Link to="/membership" className="text-link center">How membership works</Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Stay in the loop */}
-      <StayInLoop source="home" dark />
+      {/* 5 + 6. Stay in the loop and organizers, one section */}
+      <LoopAndOrganizers />
 
-      {/* 6. For organizers */}
-      <section className="organizer-strip">
-        <div className="container organizer-inner">
-          <img src={px(ORGANIZER_IMAGE, 500)} alt="" loading="lazy" />
-          <div>
-            <span className="eyebrow">For organizers, venues and planners</span>
-            <h2>Hosting something? List it for free.</h2>
-            <p>Create a free organizer account once, and your details are saved for every event you add.</p>
-          </div>
-          <Link to="/event-submission" className="btn btn-outline btn-lg">Add your event (free)</Link>
-        </div>
-      </section>
     </>
   )
 }
