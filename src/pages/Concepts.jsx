@@ -7,6 +7,7 @@ import { TIMELINE_CONCEPTS } from '../concepts/TimelineConcepts'
 import { PLAN_CONCEPTS } from '../concepts/PlanConcepts'
 import { FAQ_CONCEPTS } from '../concepts/FaqConcepts'
 import { STATES_CONCEPTS } from '../concepts/StatesConcepts'
+import { CONTACT_CONCEPTS } from '../concepts/ContactConcepts'
 import NotFound from './NotFound'
 import '../concepts/concepts.css'
 
@@ -16,6 +17,7 @@ const SETS = {
   'what-members-get': { title: 'What members get', where: 'Homepage, section 4', items: MEMBERS_CONCEPTS },
   'free-vs-member': { title: 'Free vs member + price', where: 'Membership page, first section', items: PLAN_CONCEPTS },
   'how-it-works': { title: 'How it works', where: 'Membership page, timeline', items: TIMELINE_CONCEPTS },
+  contact: { title: 'Contact form', where: 'Contact page', items: CONTACT_CONCEPTS },
   'browse-states': { title: 'Browse all states', where: 'Explore Events page (/states)', items: STATES_CONCEPTS },
   questions: { title: 'Questions', where: 'Membership page, FAQ', items: FAQ_CONCEPTS },
   'what-we-stand-for': { title: 'What we stand for', where: 'About page, values section', items: VALUES_CONCEPTS },

@@ -177,10 +177,10 @@ p { margin: 0 0 1em; }
 .picker select:focus { outline: none; }
 .picker-field:focus-within { box-shadow: inset 0 -2px 0 var(--red); }
 .picker-btn { padding-inline: 26px; }
-.picker-compact { box-shadow: none; border: 1px solid var(--line); border-radius: var(--radius-sm); grid-template-columns: 1fr; padding: 6px; margin-top: 14px; }
-.picker-compact .picker-field { border-right: 0; border-bottom: 1px solid var(--line); }
+.picker-compact { box-shadow: none; border: 0; background: var(--soft); border-radius: 14px; grid-template-columns: 1fr; padding: 6px; margin-top: 14px; }
+.picker-compact .picker-field { border-right: 0; border-bottom: 1px solid rgba(20, 20, 20, 0.06); }
 .picker-compact .picker-field:nth-child(2) { border-bottom: 0; }
-.picker-compact .picker-btn { border-radius: 8px; }
+.picker-compact .picker-btn { border-radius: 10px; }
 .page-hero .picker-compact { background: #fff; max-width: 720px; grid-template-columns: 1fr 1fr auto; border-radius: 999px; }
 .page-hero .picker-compact .picker-field { border-bottom: 0; border-right: 1px solid var(--line); }
 .page-hero .picker-compact .picker-field:nth-child(2) { border-right: 0; }
@@ -251,9 +251,9 @@ p { margin: 0 0 1em; }
 
 /* Event rows (city lists, Visit Tampa Bay style) */
 .event-list { display: flex; flex-direction: column; gap: 14px; }
-.event-row { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); transition: border-color 0.15s, box-shadow 0.15s; }
-.event-row:hover { border-color: var(--ink); box-shadow: var(--shadow); }
-.event-row.is-fav { border-color: var(--red); background: linear-gradient(90deg, var(--red-tint), #fff 40%); }
+.event-row { background: #fff; border: 0; border-radius: var(--radius); box-shadow: 0 2px 12px rgba(20, 20, 20, 0.07); transition: box-shadow 0.2s, transform 0.2s; }
+.event-row:hover { box-shadow: 0 10px 28px rgba(20, 20, 20, 0.12); transform: translateY(-2px); }
+.event-row.is-fav { box-shadow: 0 2px 12px rgba(20, 20, 20, 0.07), inset 4px 0 0 var(--red); background: linear-gradient(90deg, var(--red-tint), #fff 40%); }
 .event-row-link { all: unset; cursor: pointer; display: grid; grid-template-columns: 64px 140px 1fr auto; gap: 18px; align-items: center; padding: 14px; width: 100%; box-sizing: border-box; position: relative; }
 .event-row-link:focus-visible { outline: 3px solid var(--red); border-radius: var(--radius); }
 .row-date { display: flex; flex-direction: column; align-items: center; line-height: 1.1; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; color: var(--red-ink); }
@@ -272,7 +272,7 @@ p { margin: 0 0 1em; }
 /* Locked teaser */
 .locked { position: relative; margin-top: 14px; border-radius: var(--radius); overflow: hidden; }
 .locked-ghosts { display: flex; flex-direction: column; gap: 14px; filter: blur(3px); opacity: 0.55; }
-.ghost-row { display: grid; grid-template-columns: 64px 140px 1fr; gap: 18px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); }
+.ghost-row { display: grid; grid-template-columns: 64px 140px 1fr; gap: 18px; padding: 14px; border-radius: var(--radius); box-shadow: 0 2px 12px rgba(20, 20, 20, 0.06); }
 .ghost-date, .ghost-img, .ghost-lines span { background: #e9e6e2; border-radius: 10px; }
 .ghost-date { height: 64px; }
 .ghost-img { height: 100px; }
@@ -294,7 +294,7 @@ p { margin: 0 0 1em; }
 .city-main { min-width: 0; }
 .city-aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top: calc(var(--header-h) + 20px); }
 @media (max-width: 960px) { .city-layout { grid-template-columns: 1fr; } .city-aside { position: static; } }
-.aside-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.aside-card { background: #fff; border: 0; border-radius: var(--radius); padding: 24px; box-shadow: 0 2px 14px rgba(20, 20, 20, 0.07); }
 .aside-card h3 { font-size: 1.1rem; }
 .aside-cta { background: var(--ink); color: #fff; border-color: var(--ink); }
 .aside-cta .checklist li svg { color: var(--red); }
