@@ -80,7 +80,7 @@ p { margin: 0 0 1em; }
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 12px 22px; border-radius: 999px; border: 2px solid transparent;
   font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none !important;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s ease, box-shadow 0.2s ease;
   white-space: nowrap;
 }
 .btn:active { transform: translateY(1px); }
@@ -89,10 +89,11 @@ p { margin: 0 0 1em; }
 .btn-primary:hover { background: var(--red-dark); }
 .btn-dark { background: var(--ink); color: #fff; }
 .btn-dark:hover { background: #000; }
-.btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }
-.btn-outline:hover { background: var(--ink); color: #fff; }
-.btn-ghost-light { border-color: rgba(255, 255, 255, 0.8); color: #fff; background: transparent; }
-.btn-ghost-light:hover { background: #fff; color: var(--ink); }
+/* Secondary buttons: light shadow, lift 3px on hover */
+.btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; box-shadow: 0 2px 8px rgba(20, 20, 20, 0.08); }
+.btn-outline:hover { background: var(--ink); color: #fff; transform: translateY(-3px); box-shadow: 0 8px 18px rgba(20, 20, 20, 0.16); }
+.btn-ghost-light { border-color: rgba(255, 255, 255, 0.8); color: #fff; background: transparent; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18); }
+.btn-ghost-light:hover { background: #fff; color: var(--ink); transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28); }
 .btn-sm { padding: 8px 16px; font-size: 0.9rem; }
 .btn-lg { padding: 15px 28px; font-size: 1.05rem; }
 .btn-block { width: 100%; }
