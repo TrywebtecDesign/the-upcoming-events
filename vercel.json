@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/blank", "destination": "/membership", "permanent": true },
+    { "source": "/about-3", "destination": "/about", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
