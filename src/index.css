@@ -647,7 +647,8 @@ p { margin: 0 0 1em; }
 .footer-grid a { display: block; color: rgba(255, 255, 255, 0.75); padding: 4px 0; font-size: 0.95rem; }
 .footer-grid a:hover { color: #fff; }
 .footer-brand p { max-width: 38ch; margin-top: 14px; }
-.logo-footer img { height: 64px; background: #fff; border-radius: 14px; padding: 6px 10px; box-sizing: content-box; }
+/* Footer: logo shown in white on the dark background (no tile). */
+.logo-footer img { height: 80px; filter: brightness(0) invert(1); }
 .socials { display: flex; gap: 16px; }
 .socials a { display: inline; font-weight: 700; color: #fff; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid rgba(255, 255, 255, 0.12); margin-top: 48px; padding-top: 20px; font-size: 0.85rem; }
