@@ -4,6 +4,7 @@ import Logo from './Logo'
 import { IconMenu, IconClose, IconPlus } from './Icons'
 import { useAuth } from '../lib/store'
 import { STATES } from '../data/places'
+import { useReveal } from '../lib/reveal'
 
 const NAV = [
   { to: '/states', label: 'Explore Events' },
@@ -15,9 +16,17 @@ const NAV = [
 function Header() {
   const [open, setOpen] = useState(false)
   const { user } = useAuth()
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
-    <header className="site-header">
+    <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container header-inner">
         <Logo />
         <nav
@@ -105,6 +114,7 @@ export default function Layout() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
+  useReveal(pathname)
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>
