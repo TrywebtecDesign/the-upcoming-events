@@ -506,17 +506,7 @@
 }
 
 /* ========== WHAT WE STAND FOR ========== */
-/* V1 */
-.v1-head { max-width: 640px; margin-bottom: 32px; }
-.v1-row { display: grid; grid-template-columns: 80px 1fr 1.4fr 160px; gap: 28px; align-items: center; padding: 28px 0; border-top: 1px solid var(--ink); }
-.v1-row:last-child { border-bottom: 1px solid var(--ink); }
-.v1-n { font-size: 1rem; font-weight: 800; color: var(--red-ink); }
-.v1-row h3 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); margin: 0; }
-.v1-row p { margin: 0; color: var(--muted); font-size: 1.05rem; }
-.v1-row img { width: 160px; height: 110px; object-fit: cover; border-radius: 14px; filter: grayscale(1); transition: filter 0.3s, transform 0.3s; }
-.v1-row:hover img { filter: none; transform: rotate(-3deg) scale(1.05); }
-.v1-row:hover h3 { color: var(--red-ink); }
-@media (max-width: 760px) { .v1-row { grid-template-columns: 1fr; gap: 10px; } .v1-row img { width: 100%; height: 160px; } }
+/* V1: styles live in index.css (used on the About page). */
 
 /* V2 */
 .v2-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }

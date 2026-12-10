@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-import { px, ABOUT_IMAGE, CONTACT_IMAGE } from '../data/images'
-import { IconSparkle, IconGlobe, IconHeart } from '../components/Icons'
+import { px, IMG, ABOUT_IMAGE, CONTACT_IMAGE } from '../data/images'
 import { useSeo } from '../lib/seo'
 
 const VALUES = [
-  { icon: IconSparkle, title: 'Innovation', text: 'We keep looking for better ways to help you find what’s happening, and to help organizers be found.' },
-  { icon: IconGlobe, title: 'Transparency', text: 'Clear pricing, no hidden fees, and an honest list of what members get.' },
-  { icon: IconHeart, title: 'Accessibility', text: 'Everyone should know what’s on in their community. Listing is free, membership costs less than a movie ticket.' },
+  { title: 'Innovation', image: IMG.team, text: 'We keep looking for better ways to help you find what’s happening, and to help organizers be found.' },
+  { title: 'Transparency', image: IMG.friendsMap, text: 'Clear pricing, no hidden fees, and an honest list of what members get.' },
+  { title: 'Accessibility', image: IMG.picnic, text: 'Everyone should know what’s on in their community. Listing is free, membership costs less than a movie ticket.' },
 ]
 
 export default function About() {
@@ -52,18 +51,20 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-soft">
+      {/* What we stand for: editorial rows (concept 1) */}
+      <section className="section">
         <div className="container">
-          <div className="section-head center-head">
+          <div className="v1-head">
             <span className="eyebrow">What we stand for</span>
-            <h2>Our values</h2>
+            <h2>Three things we won&rsquo;t compromise on</h2>
           </div>
-          <div className="steps steps-3">
-            {VALUES.map((v) => (
-              <div key={v.title} className="step">
-                <v.icon />
+          <div className="v1-rows">
+            {VALUES.map((v, i) => (
+              <div key={v.title} className="v1-row">
+                <span className="v1-n">0{i + 1}</span>
                 <h3>{v.title}</h3>
                 <p>{v.text}</p>
+                <img src={px(v.image, 400)} alt="" loading="lazy" />
               </div>
             ))}
           </div>
