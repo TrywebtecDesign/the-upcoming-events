@@ -8,7 +8,7 @@ import { IconArrow, IconCheck, IconLock } from '../components/Icons'
 import { featuredFor, lockedCount } from '../data/events'
 import { DEFAULT_CITY, getCity } from '../data/places'
 import { HIGHLIGHT_CATEGORIES } from '../data/categories'
-import { px, cityHero, HERO_IMAGE, WHY_IMAGE } from '../data/images'
+import { px, HERO_IMAGE, WHY_IMAGE, MORE_CARD_IMAGE } from '../data/images'
 import { useSeo } from '../lib/seo'
 import { useAuth } from '../lib/store'
 
@@ -81,7 +81,7 @@ export default function Home() {
             {events.map((e) => (
               <EventCard key={e.id} event={e} />
             ))}
-            <div className="more-card" style={{ backgroundImage: `url(${px(cityHero(city), 900)})` }}>
+            <div className="more-card" style={{ backgroundImage: `url(${px(MORE_CARD_IMAGE, 900)})` }}>
               <IconLock width={28} height={28} />
               <p className="more-num">+{lockedCount(city)}</p>
               <p>more events in {c.name} for members</p>

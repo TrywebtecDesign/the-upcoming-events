@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
-import { px, IMG, ABOUT_IMAGE, CONTACT_IMAGE } from '../data/images'
+import { px, IMG, ABOUT_IMAGE, MISSION_IMAGE } from '../data/images'
 import { useSeo } from '../lib/seo'
 import { FaArrowRight } from 'react-icons/fa6'
 
@@ -48,7 +48,7 @@ export default function About() {
               Organizers list for free. Members pay $19.99 a year to see everything, in every city we cover.
             </p>
           </div>
-          <img className="rounded-img" src={px(CONTACT_IMAGE, 900)} alt="Friends enjoying an outdoor event" loading="lazy" />
+          <img className="rounded-img" src={px(MISSION_IMAGE, 900)} alt="Dancers at a community street festival" loading="lazy" />
         </div>
       </section>
 

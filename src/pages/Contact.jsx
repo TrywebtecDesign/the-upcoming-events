@@ -1,7 +1,7 @@
 import PageHero from '../components/PageHero'
 import { ContactForm, InfoList } from '../components/ContactForm'
 import { useSeo } from '../lib/seo'
-import { px, IMG, CONTACT_IMAGE } from '../data/images'
+import { px, CONTACT_IMAGE, CONTACT_PANEL_IMAGE } from '../data/images'
 
 export default function Contact() {
   useSeo({
@@ -20,7 +20,7 @@ export default function Contact() {
       <section className="section section-soft">
         <div className="container">
           <div className="c1">
-            <div className="c1-photo" style={{ backgroundImage: `url(${px(IMG.friendsMap, 1000)})` }}>
+            <div className="c1-photo" style={{ backgroundImage: `url(${px(CONTACT_PANEL_IMAGE, 1000)})` }}>
               <div className="c1-shade" />
               <div className="c1-inner">
                 <span className="eyebrow eyebrow-light">How we can help</span>

@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import Logo from '../components/Logo'
 import { useAuth } from '../lib/store'
 import { useSeo } from '../lib/seo'
-import { px, MEMBERSHIP_IMAGE, ORGANIZER_IMAGE } from '../data/images'
+import { px, LOGIN_IMAGE, SIGNUP_IMAGE, ORGANIZER_SIGNUP_IMAGE } from '../data/images'
 import { IconCheck } from '../components/Icons'
 
 function AuthShell({ image, children, aside }) {
@@ -40,7 +40,7 @@ export function Login() {
 
   return (
     <AuthShell
-      image={MEMBERSHIP_IMAGE}
+      image={LOGIN_IMAGE}
       aside={<><h2>Welcome back</h2><p>Every event in your city is waiting.</p></>}
     >
       <h1 className="h2">Log in</h1>
@@ -86,7 +86,7 @@ export function Signup() {
 
   return (
     <AuthShell
-      image={role === 'organizer' ? ORGANIZER_IMAGE : MEMBERSHIP_IMAGE}
+      image={role === 'organizer' ? ORGANIZER_SIGNUP_IMAGE : SIGNUP_IMAGE}
       aside={
         role === 'organizer' ? (
           <><h2>List your events for free</h2><p>Save your details once and add events in minutes.</p></>

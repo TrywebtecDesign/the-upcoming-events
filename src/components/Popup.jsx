@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from 'rea
 import { Link, useLocation } from 'react-router-dom'
 import { markPopupSeen, popupSeen, saveLead, useAuth } from '../lib/store'
 import { IconClose, IconCheck } from './Icons'
-import { px, MEMBERSHIP_IMAGE } from '../data/images'
+import { px, POPUP_IMAGE } from '../data/images'
 
 const PopupContext = createContext({ trigger: () => {} })
 export const usePopup = () => useContext(PopupContext)
@@ -79,7 +79,7 @@ function SignupPopup({ onClose, lockedClick }) {
         <button className="modal-close" onClick={onClose} aria-label="Close">
           <IconClose />
         </button>
-        <div className="modal-media" style={{ backgroundImage: `url(${px(MEMBERSHIP_IMAGE, 700)})` }} />
+        <div className="modal-media" style={{ backgroundImage: `url(${px(POPUP_IMAGE, 700)})` }} />
         <div className="modal-body">
           {mode === 'main' && (
             <>

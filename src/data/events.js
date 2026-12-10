@@ -4,7 +4,7 @@ import { CITIES } from './places'
 
 // [title, category, venue, time, price, description, Pexels photo ids]
 const TEMPLATES = [
-  ['{city} Night Market', 'Market', 'Downtown Plaza', '5:00 PM', 'Free', 'Local makers, street food and live music under string lights.', [28074076, 18660106]],
+  ['{city} Night Market', 'Market', 'Downtown Plaza', '5:00 PM', 'Free', 'Local makers, street food and live music under string lights.', [1366594, 28074076]],
   ['Saturday Farmers Market', 'Farmers Market', 'Riverside Park', '8:00 AM', 'Free', 'Seasonal produce, baked goods, flowers and coffee from regional farms.', [27592995, 868110, 34523107]],
   ['Vintage & Makers Pop-up', 'Pop-up', 'The Warehouse Collective', '11:00 AM', 'Free', 'Twenty-plus independent sellers with vintage clothing, prints and handmade goods.', [8311880, 17191515]],
   ['Open House: Craftsman Bungalow', 'Open House', 'Maple Street', '1:00 PM', 'Free', 'Walk through a renovated 3-bed home with the listing agent on site for questions.', [7937763, 7937209]],
@@ -13,7 +13,7 @@ const TEMPLATES = [
   ['{city} Food Truck Festival', 'Craft Beer / Food / Wine', 'Fairgrounds', '12:00 PM', '$5', 'Over thirty food trucks, a beer garden and lawn games.', [10130181, 37255841]],
   ['Stand-up Comedy Showcase', 'Comedy', 'The Laugh Spot', '8:00 PM', '$18', 'Five touring and local comics in one fast-paced night.', [1840320, 35481826]],
   ['First Friday Art Walk', 'Art / Culture', 'Arts District', '6:00 PM', 'Free', 'Galleries and studios open late with artists, music and pop-up bars.', [3848898, 19242076]],
-  ['Neighborhood Yard Sale', 'Yard Sale', 'Oak Hills', '7:00 AM', 'Free', 'Forty homes on one route, maps handed out at the entrance.', [12377802, 16210086]],
+  ['Neighborhood Yard Sale', 'Yard Sale', 'Oak Hills', '7:00 AM', 'Free', 'Forty homes on one route, maps handed out at the entrance.', [12377802]],
   ['Pub Trivia Championship', 'Games / Quiz / Trivia', 'The Copper Tap', '7:00 PM', 'Free', 'Teams of up to six, prizes for the top three tables.', [5858205, 10412820]],
   ['Hands-on Pottery Workshop', 'Workshop', 'Clay Studio', '2:00 PM', '$45', 'Learn the wheel in two hours and take home your own piece.', [40895223, 37222842]],
   ['Brewery Block Party', 'Craft Beer / Food / Wine', 'Old Mill Brewing', '3:00 PM', 'Free', 'Small-batch releases, live bands and a dog-friendly patio.', [1301390, 5532996]],
@@ -27,7 +27,7 @@ const TEMPLATES = [
   ['Kids Science Saturday', 'Science', 'Discovery Museum', '10:30 AM', '$8', 'Experiments, slime-making and a planetarium show for kids 5 to 12.', [8471975, 3992949]],
   ['Flea Market Sunday', 'Flea Market', 'Drive-in Lot', '8:00 AM', '$2', 'Antiques, records, tools and collectibles from over 100 vendors.', [31815932, 16210086]],
   ['Holiday Parade', 'Parade', 'Main Street', '11:00 AM', 'Free', 'Floats, marching bands and community groups along the main route.', [4720175, 22883038]],
-  ['Game Day Watch Party', 'Watch Party', 'The Sports Den', '5:00 PM', 'Free', 'Big screens, wing specials and giveaways at every score.', [2927526]],
+  ['Game Day Watch Party', 'Watch Party', 'The Sports Den', '5:00 PM', 'Free', 'Big screens, wing specials and giveaways at every score.', [36766071, 36766080]],
   ['Karaoke Thursdays', 'Karaoke', 'Encore Lounge', '9:00 PM', 'Free', 'Open mic karaoke with a full song book and drink specials.', [29298514, 30489716]],
   ['Pet Adoption Pop-up', 'Pet-Friendly', 'Greenway Park', '11:00 AM', 'Free', 'Meet adoptable dogs and cats from local shelters.', [16614830, 12195420]],
 ]

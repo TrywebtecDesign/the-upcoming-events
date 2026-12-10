@@ -10,7 +10,7 @@ const TARGETS = [
   '.m5-preview', '.m5-points li',
   '.lo-loop', '.lo-org',
   '.p2', '.t1-step', '.f-acc', '.f2-foot',
-  '.v1-row', '.b3', '.rounded-img',
+  '.v1-row', '.b3', '.rounded-img', '.loop-box',
   '.state-group', '.c1', '.legal-toc', '.legal-summary', '.legal-section', '.legal-contact',
   '.account-grid > *', '.picks', '.gate-card', '.saved-contact', '.submit-form fieldset',
   '.steps > *', '.benefit', '.faq details',

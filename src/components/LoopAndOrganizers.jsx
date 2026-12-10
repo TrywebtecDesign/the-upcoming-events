@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { saveLead } from '../lib/store'
-import { px, IMG, ORGANIZER_IMAGE } from '../data/images'
+import { px, LOOP_IMAGE, ORGANIZER_IMAGE } from '../data/images'
 import { IconArrow, IconCheck, IconMail } from './Icons'
 
 // Homepage: "Stay in the loop" capture and the organizer call-out in one section.
@@ -16,7 +16,7 @@ export default function LoopAndOrganizers() {
   }
 
   return (
-    <section className="lo" style={{ backgroundImage: `url(${px(IMG.crowdNight, 1920)})` }}>
+    <section className="lo" style={{ backgroundImage: `url(${px(LOOP_IMAGE, 1920)})` }}>
       <div className="lo-overlay" />
       <div className="container lo-grid">
         <div className="lo-loop">

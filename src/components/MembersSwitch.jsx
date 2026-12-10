@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaCheck, FaLock } from 'react-icons/fa6'
-import { px, IMG } from '../data/images'
+import { px, MEMBERS_PREVIEW_IMAGE } from '../data/images'
 import { featuredFor, allFor } from '../data/events'
 import { getCity } from '../data/places'
 import { useAuth } from '../lib/store'
@@ -51,7 +51,7 @@ export default function MembersSwitch({ city = 'reno' }) {
             <Link to="/membership" className="btn btn-outline btn-lg">How it works</Link>
           </div>
         </div>
-        <div className="m5-preview" style={{ backgroundImage: `url(${px(IMG.market, 900)})` }}>
+        <div className="m5-preview" style={{ backgroundImage: `url(${px(MEMBERS_PREVIEW_IMAGE, 900)})` }}>
           <div className="m5-card">
             <div className="m5-card-head"><strong>{c.name} this week</strong><span>{member ? `${allFor(city).length} events` : `5 of ${allFor(city).length}`}</span></div>
             {events.map((e) => {

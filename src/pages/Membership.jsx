@@ -6,7 +6,7 @@ import {
   FaUserPlus, FaUnlockKeyhole, FaMapLocationDot, FaHeartCircleCheck,
   FaStar, FaEarthAmericas, FaCalendarDays, FaTicket, FaHeart, FaCheck, FaLock, FaCrown,
 } from 'react-icons/fa6'
-import { px, IMG, MEMBERSHIP_IMAGE } from '../data/images'
+import { px, FAQ_IMAGE, MEMBERSHIP_IMAGE } from '../data/images'
 import { Accordion } from '../components/Faq'
 import { useAuth } from '../lib/store'
 import { useSeo } from '../lib/seo'
@@ -140,7 +140,7 @@ export default function Membership() {
       </section>
 
       {/* Questions: full background photo + frosted accordion (concept 2 of "Questions") */}
-      <section className="f2" style={{ backgroundImage: `url(${px(IMG.crowdDay, 1920)})` }}>
+      <section className="f2" style={{ backgroundImage: `url(${px(FAQ_IMAGE, 1920)})` }}>
         <div className="f2-overlay" />
         <div className="container f2-inner">
           <div className="section-head center-head">

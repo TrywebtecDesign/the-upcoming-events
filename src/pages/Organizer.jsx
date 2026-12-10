@@ -5,7 +5,7 @@ import { useAuth } from '../lib/store'
 import { useSeo } from '../lib/seo'
 import { CATEGORIES } from '../data/categories'
 import { STATES } from '../data/places'
-import { ORGANIZER_IMAGE } from '../data/images'
+import { ORGANIZER_HERO_IMAGE } from '../data/images'
 import { IconCheck, IconPlus, IconUser } from '../components/Icons'
 
 const EMPTY = {
@@ -38,7 +38,7 @@ export function AddEvent() {
 
   return (
     <>
-      <PageHero eyebrow="For organizers" title="Add your event, free" image={ORGANIZER_IMAGE} small>
+      <PageHero eyebrow="For organizers" title="Add your event, free" image={ORGANIZER_HERO_IMAGE} small>
         <p className="hero-sub">Concerts, pop-ups, open houses, markets, workshops. If it has a location, date and time in the U.S., it belongs here.</p>
       </PageHero>
       <section className="section">
