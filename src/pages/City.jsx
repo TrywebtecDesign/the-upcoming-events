@@ -108,7 +108,7 @@ export default function City() {
             )}
             <div className="aside-card">
               <h3>Another city?</h3>
-              <LocationPicker initialState={state.slug} compact />
+              <LocationPicker key={slug} initialState={state.slug} initialCity={slug} compact />
             </div>
           </aside>
         </div>

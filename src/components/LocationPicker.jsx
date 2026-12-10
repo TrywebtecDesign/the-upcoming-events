@@ -1,7 +1,14 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { FaLocationDot, FaCity, FaMagnifyingGlass } from 'react-icons/fa6'
+import Dropdown from './Dropdown'
 import { STATES, citiesIn } from '../data/places'
-import { IconPin, IconSearch } from './Icons'
+
+const plural = (n) => `${n} ${n === 1 ? 'city' : 'cities'}`
+const STATE_OPTIONS = STATES.map((s) => {
+  const n = citiesIn(s.slug).length
+  return { value: s.slug, label: s.name, meta: n ? plural(n) : null }
+})
 
 // State → city picker. Goes to the city page, or the state page if no city is chosen.
 export default function LocationPicker({ initialState = '', initialCity = '', compact = false, onPick }) {
@@ -9,6 +16,7 @@ export default function LocationPicker({ initialState = '', initialCity = '', co
   const [city, setCity] = useState(initialCity)
   const navigate = useNavigate()
   const cities = state ? citiesIn(state) : []
+  const cityOptions = cities.map((c) => ({ value: c.slug, label: c.name }))
 
   const go = (e) => {
     e.preventDefault()
@@ -20,27 +28,26 @@ export default function LocationPicker({ initialState = '', initialCity = '', co
 
   return (
     <form className={`picker ${compact ? 'picker-compact' : ''}`} onSubmit={go} role="search" aria-label="Find events by location">
-      <label className="picker-field">
-        <IconPin />
-        <span className="sr-only">State</span>
-        <select value={state} onChange={(e) => { setState(e.target.value); setCity('') }}>
-          <option value="">Choose a state</option>
-          {STATES.map((s) => (
-            <option key={s.slug} value={s.slug}>{s.name}</option>
-          ))}
-        </select>
-      </label>
-      <label className="picker-field">
-        <span className="sr-only">City</span>
-        <select value={city} onChange={(e) => setCity(e.target.value)} disabled={!state}>
-          <option value="">{state ? (cities.length ? 'Choose a city' : 'All cities') : 'Then a city'}</option>
-          {cities.map((c) => (
-            <option key={c.slug} value={c.slug}>{c.name}</option>
-          ))}
-        </select>
-      </label>
+      <Dropdown
+        label={compact ? 'State' : undefined}
+        icon={FaLocationDot}
+        value={state}
+        onChange={(v) => { setState(v); setCity('') }}
+        options={STATE_OPTIONS}
+        placeholder="Choose a state"
+        searchable
+      />
+      <Dropdown
+        label={compact ? 'City' : undefined}
+        icon={FaCity}
+        value={city}
+        onChange={setCity}
+        options={cityOptions}
+        placeholder={!state ? 'Then a city' : cities.length ? 'Choose a city' : 'All cities'}
+        disabled={!state || !cities.length}
+      />
       <button className="btn btn-primary picker-btn">
-        <IconSearch /> <span>Find events</span>
+        <FaMagnifyingGlass /> <span>Find events</span>
       </button>
     </form>
   )
