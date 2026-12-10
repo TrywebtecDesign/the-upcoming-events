@@ -294,7 +294,7 @@ p { margin: 0 0 1em; }
 .city-main { min-width: 0; }
 .city-aside { display: flex; flex-direction: column; gap: 20px; position: sticky; top: calc(var(--header-h) + 20px); }
 @media (max-width: 960px) { .city-layout { grid-template-columns: 1fr; } .city-aside { position: static; } }
-.aside-card { background: #fff; border: 0; border-radius: var(--radius); padding: 24px; box-shadow: 0 2px 14px rgba(20, 20, 20, 0.07); }
+.aside-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .aside-card h3 { font-size: 1.1rem; }
 .aside-cta { background: var(--ink); color: #fff; border-color: var(--ink); }
 .aside-cta .checklist li svg { color: var(--red); }
