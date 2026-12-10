@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom'
 import LocationPicker from '../components/LocationPicker'
 import { EventCard } from '../components/EventCard'
 import LoopAndOrganizers from '../components/LoopAndOrganizers'
-import { IconArrow, IconCheck, IconLock, IconLayers, IconCalendar, IconHeart, IconGlobe } from '../components/Icons'
+import MembersSwitch from '../components/MembersSwitch'
+import { IconArrow, IconCheck, IconLock } from '../components/Icons'
 import { featuredFor, lockedCount } from '../data/events'
 import { DEFAULT_CITY, getCity } from '../data/places'
 import { HIGHLIGHT_CATEGORIES } from '../data/categories'
-import { px, cityHero, HERO_IMAGE, WHY_IMAGE, MEMBERS_IMAGE } from '../data/images'
+import { px, cityHero, HERO_IMAGE, WHY_IMAGE } from '../data/images'
 import { useSeo } from '../lib/seo'
 import { useAuth } from '../lib/store'
 
@@ -148,30 +149,7 @@ export default function Home() {
       </section>
 
       {/* 4. What members get */}
-      <section className="section">
-        <div className="container members">
-          <div className="members-copy">
-            <span className="eyebrow">Membership</span>
-            <h2>What members get</h2>
-            <div className="benefits">
-              <div className="benefit"><IconGlobe /><div><h3>Every event, every city</h3><p>Full lists for all the cities we cover, not just the weekly five.</p></div></div>
-              <div className="benefit"><IconCalendar /><div><h3>Plan by date</h3><p>A date calendar and filters to find something for tonight or next weekend.</p></div></div>
-              <div className="benefit"><IconHeart /><div><h3>Your picks first</h3><p>Choose your favourite categories and see those events highlighted.</p></div></div>
-              <div className="benefit"><IconLayers /><div><h3>All the details</h3><p>Times, venues, tickets, links and videos for every event.</p></div></div>
-            </div>
-          </div>
-          <div className="members-visual">
-            <img src={px(MEMBERS_IMAGE, 900)} alt="A member checking events on her phone in the city" loading="lazy" />
-            <div className="price-card">
-              <span className="price-label">Full access</span>
-              <p className="price-big"><sup>$</sup>19.99<span>/year</span></p>
-              <p className="price-note">Less than a movie ticket. Cancel anytime.</p>
-              <Link to={user ? '/membership' : '/signup'} className="btn btn-primary btn-block btn-lg">Sign up</Link>
-              <Link to="/membership" className="text-link center">How membership works</Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <MembersSwitch city={city} />
 
       {/* 5 + 6. Stay in the loop and organizers, one section */}
       <LoopAndOrganizers />

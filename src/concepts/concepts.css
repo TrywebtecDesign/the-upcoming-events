@@ -118,28 +118,7 @@
   .m4-side { border-left: 0; padding-left: 0; }
 }
 
-/* M5 */
-.m5 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 72px); align-items: center; }
-.m5-switch { display: inline-grid; grid-template-columns: 1fr 1fr; background: var(--soft); padding: 5px; border-radius: 999px; margin: 8px 0 24px; }
-.m5-switch button { border: 0; background: transparent; padding: 10px 22px; border-radius: 999px; font-weight: 700; color: var(--muted); }
-.m5-switch .on { background: var(--ink); color: #fff; }
-.m5-points { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 16px; }
-.m5-points li { display: flex; gap: 12px; transition: opacity 0.2s; }
-.m5-points li > svg { flex: none; color: var(--green); margin-top: 3px; }
-.m5-points li.off { opacity: 0.45; }
-.m5-points li.off > svg { color: var(--muted); }
-.m5-points strong { display: block; }
-.m5-points span { color: var(--muted); font-size: 0.95rem; }
-.m5-preview { border-radius: 28px; background: center / cover; padding: 40px; min-height: 520px; display: flex; align-items: center; justify-content: center; }
-.m5-card { background: #fff; border-radius: 20px; padding: 20px; width: 100%; max-width: 380px; box-shadow: var(--shadow-lg); }
-.m5-card-head { display: flex; justify-content: space-between; margin-bottom: 12px; }
-.m5-card-head span { color: var(--red-ink); font-weight: 700; font-size: 0.9rem; }
-.m5-row { display: flex; align-items: center; gap: 10px; padding: 10px 4px; border-top: 1px solid var(--line); font-weight: 600; font-size: 0.92rem; }
-.m5-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex: none; }
-.m5-row.locked { color: transparent; text-shadow: 0 0 7px rgba(0,0,0,0.35); }
-.m5-row.locked .m5-dot { background: var(--line); }
-.m5-row.locked svg { color: var(--muted); margin-left: auto; }
-@media (max-width: 860px) { .m5 { grid-template-columns: 1fr; } .m5-preview { min-height: 0; padding: 20px; } }
+/* M5: styles live in index.css (used on the homepage). */
 
 /* M6 */
 .m6 { position: relative; background: center / cover; padding: clamp(80px, 12vw, 150px) 0; color: #fff; }
